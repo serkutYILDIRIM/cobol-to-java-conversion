@@ -54,3 +54,40 @@ main-program.
     end-perform
     perform print-summary
     stop run.
+
+prepare-sample-data.
+    initialize order-table
+    move 1001 to order-id(1)
+    move "Sample Customer A" to customer-name(1)
+    move "Office Chair" to product-name(1)
+    move 3 to order-quantity(1)
+    move 125.00 to unit-price(1)
+    set order-active(1) to true
+
+    move 1002 to order-id(2)
+    move "Sample Customer B" to customer-name(2)
+    move "Desk Lamp" to product-name(2)
+    move 12 to order-quantity(2)
+    move 45.00 to unit-price(2)
+    set order-active(2) to true
+
+    move 1003 to order-id(3)
+    move "Sample Customer C" to customer-name(3)
+    move "Bookshelf" to product-name(3)
+    move 2 to order-quantity(3)
+    move 180.00 to unit-price(3)
+    set order-cancelled(3) to true
+
+    move 1004 to order-id(4)
+    move "Sample Customer D" to customer-name(4)
+    move "Notebook" to product-name(4)
+    move 0 to order-quantity(4)
+    move 8.50 to unit-price(4)
+    set order-active(4) to true
+
+    move 1005 to order-id(5)
+    move "Sample Customer E" to customer-name(5)
+    move "Monitor Stand" to product-name(5)
+    move 4 to order-quantity(5)
+    move 75.00 to unit-price(5)
+    set order-active(5) to true.
