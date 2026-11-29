@@ -135,3 +135,11 @@ calculate-order.
     compute taxable-amount = subtotal - discount-amount
     compute tax-amount rounded = taxable-amount * tax-rate
     compute order-total = taxable-amount + tax-amount.
+
+update-totals.
+    add 1 to processed-count
+    add subtotal to total-subtotal
+    add discount-amount to total-discount
+    add tax-amount to total-tax
+    add order-total to total-sales.
+
