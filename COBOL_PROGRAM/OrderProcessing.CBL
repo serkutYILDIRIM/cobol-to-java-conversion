@@ -143,3 +143,20 @@ update-totals.
     add tax-amount to total-tax
     add order-total to total-sales.
 
+print-order.
+    display "Order:    " order-id(order-index)
+    display "Customer: " function trim(customer-name(order-index))
+    display "Product:  " function trim(product-name(order-index))
+    display "Quantity: " order-quantity(order-index)
+    move unit-price(order-index) to formatted-amount
+    display "Unit price: " function trim(formatted-amount)
+    move subtotal to formatted-amount
+    display "Subtotal:   " function trim(formatted-amount)
+    move discount-amount to formatted-amount
+    display "Discount:   " function trim(formatted-amount)
+    move tax-amount to formatted-amount
+    display "Tax:        " function trim(formatted-amount)
+    move order-total to formatted-amount
+    display "Order total:" function trim(formatted-amount)
+    display separator-line.
+
