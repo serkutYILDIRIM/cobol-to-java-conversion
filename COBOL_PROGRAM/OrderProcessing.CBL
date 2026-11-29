@@ -91,3 +91,47 @@ prepare-sample-data.
     move 4 to order-quantity(5)
     move 75.00 to unit-price(5)
     set order-active(5) to true.
+
+print-header.
+    display separator-line
+    display "CUSTOMER ORDER PROCESSING REPORT"
+    display "Sample rules: 10% discount from 500, tax 8%"
+    display separator-line.
+
+process-order.
+    evaluate true
+        when order-cancelled(order-index)
+            add 1 to cancelled-count
+            display "Order " order-id(order-index) " cancelled"
+            display separator-line
+        when not order-active(order-index)
+            add 1 to rejected-count
+            display "Order " order-id(order-index)
+                " rejected: invalid status"
+            display separator-line
+        when order-quantity(order-index) = 0
+            add 1 to rejected-count
+            display "Order " order-id(order-index)
+                " rejected: quantity must be positive"
+            display separator-line
+        when unit-price(order-index) = 0
+            add 1 to rejected-count
+            display "Order " order-id(order-index)
+                " rejected: price must be positive"
+            display separator-line
+        when other
+            perform calculate-order
+            perform update-totals
+            perform print-order
+    end-evaluate.
+
+calculate-order.
+    compute subtotal =
+        order-quantity(order-index) * unit-price(order-index)
+    move zero to discount-amount
+    if subtotal >= discount-threshold
+        compute discount-amount rounded = subtotal * discount-rate
+    end-if
+    compute taxable-amount = subtotal - discount-amount
+    compute tax-amount rounded = taxable-amount * tax-rate
+    compute order-total = taxable-amount + tax-amount.
