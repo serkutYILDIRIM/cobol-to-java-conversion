@@ -160,3 +160,19 @@ print-order.
     display "Order total:" function trim(formatted-amount)
     display separator-line.
 
+print-summary.
+    display "ORDER SUMMARY"
+    display "Processed: " processed-count
+    display "Cancelled: " cancelled-count
+    display "Rejected:  " rejected-count
+    move total-subtotal to formatted-amount
+    display "Subtotal:  " function trim(formatted-amount)
+    move total-discount to formatted-amount
+    display "Discount:  " function trim(formatted-amount)
+    move total-tax to formatted-amount
+    display "Tax:       " function trim(formatted-amount)
+    move total-sales to formatted-amount
+    display "Total sales: " function trim(formatted-amount)
+    display separator-line.
+
+end program OrderProcessing.
