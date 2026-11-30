@@ -18,3 +18,7 @@ Status: awaiting scope
 - User's scope statement: <English summary>
 - Required supporting behavior: <identified during analysis>
 - Explicit exclusions: <unrelated functionality>
+
+Do not generate business code while the scope is unselected. Do not carry scope
+over from another session unless this session is explicitly being resumed.
+
