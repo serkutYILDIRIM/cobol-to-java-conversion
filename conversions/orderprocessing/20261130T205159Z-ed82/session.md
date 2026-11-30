@@ -10,3 +10,11 @@ Status: awaiting scope
 - Source SHA-256: <hash>
 - Dependency paths and hashes: <list or none>
 - Compiler/dialect and encoding: <known facts or unresolved>
+
+## User-selected scope
+
+- Mode: <full | transaction-types | paragraphs-or-sections>
+- Selected identifiers: <exact source identifiers, or all for full>
+- User's scope statement: <English summary>
+- Required supporting behavior: <identified during analysis>
+- Explicit exclusions: <unrelated functionality>
