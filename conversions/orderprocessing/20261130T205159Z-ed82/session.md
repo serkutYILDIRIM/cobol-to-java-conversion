@@ -22,3 +22,8 @@ Status: awaiting scope
 Do not generate business code while the scope is unselected. Do not carry scope
 over from another session unless this session is explicitly being resumed.
 
+## Decisions and open questions
+
+| ID | Source evidence / question | User answer or established requirement | Status / effect |
+| --- | --- | --- | --- |
+| <ID> | <question> | <answer, never fabricated> | <open/resolved; effect> |
