@@ -27,3 +27,11 @@ over from another session unless this session is explicitly being resumed.
 | ID | Source evidence / question | User answer or established requirement | Status / effect |
 | --- | --- | --- | --- |
 | <ID> | <question> | <answer, never fabricated> | <open/resolved; effect> |
+
+## Progress
+
+- Analysis: <pending/in progress/complete>
+- Contract definition: <pending/in progress/complete>
+- Implementation: <not started/in progress/complete>
+- Verification: <not run/partial/passed/failed>
+- Remaining limitations: <list or none>
