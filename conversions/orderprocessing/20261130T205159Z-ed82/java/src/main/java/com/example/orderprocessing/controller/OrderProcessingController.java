@@ -13,6 +13,8 @@ public class OrderProcessingController {
     public OrderProcessingController(OrderProcessingService service) {
         this.service = service;
     }
+
+    @PostMapping("/runs")
     public OrderProcessingRunResponse run() {
         return service.run();
     }
