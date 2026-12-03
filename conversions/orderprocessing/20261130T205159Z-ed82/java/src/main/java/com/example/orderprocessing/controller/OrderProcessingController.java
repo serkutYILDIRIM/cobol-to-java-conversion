@@ -12,4 +12,7 @@ public class OrderProcessingController {
     public OrderProcessingController(OrderProcessingService service) {
         this.service = service;
     }
+    public OrderProcessingRunResponse run() {
+        return service.run();
+    }
 }
