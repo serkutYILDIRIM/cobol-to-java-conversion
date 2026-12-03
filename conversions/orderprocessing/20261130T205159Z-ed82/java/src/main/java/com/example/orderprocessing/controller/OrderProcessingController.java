@@ -8,4 +8,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/orders")
 public class OrderProcessingController {
     private final OrderProcessingService service;
+
+    public OrderProcessingController(OrderProcessingService service) {
+        this.service = service;
+    }
 }
