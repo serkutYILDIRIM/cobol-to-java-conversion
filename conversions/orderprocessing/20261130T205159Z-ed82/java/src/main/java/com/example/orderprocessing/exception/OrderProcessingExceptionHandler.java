@@ -10,5 +10,9 @@ public class OrderProcessingExceptionHandler {
 
     @ExceptionHandler({IllegalStateException.class, IllegalArgumentException.class,
             ArithmeticException.class})
+    public ProblemDetail handleExecutionFailure(RuntimeException exception) {
+        LOG.error("Order processing failed", exception);
+        return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR,
+                "Order processing failed.");
     }
 }
