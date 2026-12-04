@@ -1,5 +1,6 @@
 package com.example.orderprocessing.exception;
 
+import org.hibernate.validator.internal.util.logging.LoggerFactory;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
