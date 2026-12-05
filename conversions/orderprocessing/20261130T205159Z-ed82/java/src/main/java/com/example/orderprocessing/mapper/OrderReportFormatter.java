@@ -1,4 +1,6 @@
 package com.example.orderprocessing.mapper;
+import java.math.BigDecimal;
+import java.util.List;
 import org.springframework.stereotype.Component;
 
 /** Renders the DISPLAY output of the source program, one LF after each line. */
@@ -31,5 +33,18 @@ public class OrderReportFormatter {
         line(report, "Total sales: " + amount(summary.totalSales()));
         line(report, SEPARATOR);
         return report.toString();
+    }
+
+    private static void appendProcessedOrder(StringBuilder report, OrderResult order) {
+        line(report, "Order:    " + orderId(order));
+        line(report, "Customer: " + order.customerName());
+        line(report, "Product:  " + order.productName());
+        line(report, "Quantity: " + count(order.quantity()));
+        line(report, "Unit price: " + amount(order.unitPrice()));
+        line(report, "Subtotal:   " + amount(order.subtotal()));
+        line(report, "Discount:   " + amount(order.discountAmount()));
+        line(report, "Tax:        " + amount(order.taxAmount()));
+        // The source literal has no space after the colon.
+        line(report, "Order total:" + amount(order.orderTotal()));
     }
 }
