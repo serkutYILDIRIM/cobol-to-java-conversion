@@ -1,5 +1,7 @@
 package com.example.orderprocessing.model;
 
+import java.math.BigDecimal;
+
 public record CustomerOrder(int orderId, String customerName, String productName,
                             int quantity, BigDecimal unitPrice, char status) {
     public static final int CUSTOMER_NAME_WIDTH = 25;
