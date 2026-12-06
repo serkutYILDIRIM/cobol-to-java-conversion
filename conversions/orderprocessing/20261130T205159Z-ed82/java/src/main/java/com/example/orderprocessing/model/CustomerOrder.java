@@ -1,7 +1,5 @@
 package com.example.orderprocessing.model;
 
-import java.math.BigDecimal;
-
 public record CustomerOrder(int orderId, String customerName, String productName,
                             int quantity, BigDecimal unitPrice, char status) {
     public static final int CUSTOMER_NAME_WIDTH = 25;
@@ -24,5 +22,9 @@ public record CustomerOrder(int orderId, String customerName, String productName
         unitPrice = unitPrice.setScale(2);
         customerName = pad(customerName, CUSTOMER_NAME_WIDTH);
         productName = pad(productName, PRODUCT_NAME_WIDTH);
+    }
+
+    public boolean isActive() {
+        return status == ACTIVE;
     }
 }
