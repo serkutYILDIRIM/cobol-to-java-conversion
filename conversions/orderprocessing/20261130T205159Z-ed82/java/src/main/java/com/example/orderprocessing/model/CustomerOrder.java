@@ -57,5 +57,8 @@ public record CustomerOrder(int orderId, String customerName, String productName
     private static String trimSpaces(String value) {
         int start = 0;
         int end = value.length();
+        while (start < end && value.charAt(start) == ' ') {
+            start++;
+        }
     }
 }
