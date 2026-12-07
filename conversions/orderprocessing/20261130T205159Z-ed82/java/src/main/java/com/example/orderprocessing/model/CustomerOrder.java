@@ -60,5 +60,9 @@ public record CustomerOrder(int orderId, String customerName, String productName
         while (start < end && value.charAt(start) == ' ') {
             start++;
         }
+        while (end > start && value.charAt(end - 1) == ' ') {
+            end--;
+        }
+        return value.substring(start, end);
     }
 }
