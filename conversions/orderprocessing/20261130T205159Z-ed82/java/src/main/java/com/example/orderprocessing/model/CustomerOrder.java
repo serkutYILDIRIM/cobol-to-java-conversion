@@ -41,4 +41,8 @@ public record CustomerOrder(int orderId, String customerName, String productName
     public String displayCustomerName() {
         return trimSpaces(customerName);
     }
+
+    public String displayProductName() {
+        return trimSpaces(productName);
+    }
 }
