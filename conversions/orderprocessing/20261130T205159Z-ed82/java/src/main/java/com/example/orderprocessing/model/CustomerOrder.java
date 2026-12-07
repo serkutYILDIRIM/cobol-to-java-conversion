@@ -45,4 +45,8 @@ public record CustomerOrder(int orderId, String customerName, String productName
     public String displayProductName() {
         return trimSpaces(productName);
     }
+
+    private static String pad(String value, int width) {
+        return value + " ".repeat(width - value.length());
+    }
 }
