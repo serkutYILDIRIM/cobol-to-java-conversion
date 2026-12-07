@@ -52,4 +52,7 @@ public record CustomerOrder(int orderId, String customerName, String productName
         }
         return value + " ".repeat(width - value.length());
     }
+
+    private static String trimSpaces(String value) {
+    }
 }
