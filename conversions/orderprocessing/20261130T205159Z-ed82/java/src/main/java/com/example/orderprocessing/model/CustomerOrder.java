@@ -1,5 +1,11 @@
 package com.example.orderprocessing.model;
 
+import java.math.BigDecimal;
+
+/**
+ * One customer-order table entry. Names keep their fixed COBOL widths; the
+ * status is the raw one-character field, so unknown values remain representable.
+ */
 public record CustomerOrder(int orderId, String customerName, String productName,
                             int quantity, BigDecimal unitPrice, char status) {
     public static final int CUSTOMER_NAME_WIDTH = 25;
@@ -26,5 +32,37 @@ public record CustomerOrder(int orderId, String customerName, String productName
 
     public boolean isActive() {
         return status == ACTIVE;
+    }
+
+    public boolean isCancelled() {
+        return status == CANCELLED;
+    }
+
+    public String displayCustomerName() {
+        return trimSpaces(customerName);
+    }
+
+    public String displayProductName() {
+        return trimSpaces(productName);
+    }
+
+    private static String pad(String value, int width) {
+        if (value.length() > width) {
+            throw new IllegalArgumentException("Text exceeds its PIC X(" + width + ") field");
+        }
+        return value + " ".repeat(width - value.length());
+    }
+
+    // FUNCTION TRIM removes spaces only, unlike String.strip().
+    private static String trimSpaces(String value) {
+        int start = 0;
+        int end = value.length();
+        while (start < end && value.charAt(start) == ' ') {
+            start++;
+        }
+        while (end > start && value.charAt(end - 1) == ' ') {
+            end--;
+        }
+        return value.substring(start, end);
     }
 }
