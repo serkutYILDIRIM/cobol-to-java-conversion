@@ -55,5 +55,7 @@ public record CustomerOrder(int orderId, String customerName, String productName
 
     // FUNCTION TRIM removes spaces only, unlike String.strip().
     private static String trimSpaces(String value) {
+        int start = 0;
+        int end = value.length();
     }
 }
