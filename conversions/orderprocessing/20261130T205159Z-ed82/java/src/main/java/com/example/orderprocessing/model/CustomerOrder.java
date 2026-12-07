@@ -47,6 +47,9 @@ public record CustomerOrder(int orderId, String customerName, String productName
     }
 
     private static String pad(String value, int width) {
+        if (value.length() > width) {
+            throw new IllegalArgumentException("Text exceeds its PIC X(" + width + ") field");
+        }
         return value + " ".repeat(width - value.length());
     }
 }
