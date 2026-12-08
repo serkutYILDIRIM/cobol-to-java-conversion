@@ -1,5 +1,8 @@
 package com.example.orderprocessing.model;
 
+import java.math.BigDecimal;
+import java.util.List;
+
 /** The sample orders loaded by the source paragraph prepare-sample-data. */
 public final class EmbeddedOrders {
     public static final int ORDER_COUNT = 5;
