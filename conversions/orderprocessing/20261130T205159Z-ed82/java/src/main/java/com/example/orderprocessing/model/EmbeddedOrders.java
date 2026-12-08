@@ -17,4 +17,9 @@ public final class EmbeddedOrders {
     public static List<CustomerOrder> orders() {
         return ORDERS;
     }
+
+    private static CustomerOrder order(int id, String customer, String product,
+                                       int quantity, String unitPrice, char status) {
+        return new CustomerOrder(id, customer, product, quantity, new BigDecimal(unitPrice), status);
+    }
 }
