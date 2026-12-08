@@ -13,4 +13,8 @@ public final class EmbeddedOrders {
 
     private EmbeddedOrders() {
     }
+
+    public static List<CustomerOrder> orders() {
+        return ORDERS;
+    }
 }
