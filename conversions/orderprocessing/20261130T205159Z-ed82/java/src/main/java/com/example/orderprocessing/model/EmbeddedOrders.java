@@ -10,4 +10,7 @@ public final class EmbeddedOrders {
             order(1003, "Sample Customer C", "Bookshelf", 2, "180.00", CustomerOrder.CANCELLED),
             order(1004, "Sample Customer D", "Notebook", 0, "8.50", CustomerOrder.ACTIVE),
             order(1005, "Sample Customer E", "Monitor Stand", 4, "75.00", CustomerOrder.ACTIVE));
+
+    private EmbeddedOrders() {
+    }
 }
