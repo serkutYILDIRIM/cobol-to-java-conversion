@@ -13,4 +13,7 @@ public class OrderProcessingService {
 
     private final OrderReportFormatter formatter;
 
+    public OrderProcessingService(OrderReportFormatter formatter) {
+        this.formatter = formatter;
     }
+}
