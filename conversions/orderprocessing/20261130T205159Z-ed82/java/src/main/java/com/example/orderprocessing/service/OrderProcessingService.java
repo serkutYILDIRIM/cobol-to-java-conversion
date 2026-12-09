@@ -1,9 +1,8 @@
 package com.example.orderprocessing.service;
 
-import java.math.BigDecimal;
 import org.springframework.stereotype.Service;
-import com.example.orderprocessing.mapper.OrderReportFormatter;
-
+import java.math.BigDecimal;
+import java.util.List;
 @Service
 public class OrderProcessingService {
     private static final BigDecimal DISCOUNT_THRESHOLD = new BigDecimal("500");
@@ -15,5 +14,9 @@ public class OrderProcessingService {
 
     public OrderProcessingService(OrderReportFormatter formatter) {
         this.formatter = formatter;
+    }
+
+    public OrderProcessingRunResponse run() {
+        return process(EmbeddedOrders.orders());
     }
 }
