@@ -36,4 +36,5 @@ public class OrderProcessingService {
         BigDecimal totalTax = ZERO;
         BigDecimal totalSales = ZERO;
 
+        for (CustomerOrder order : orders) {
 }
