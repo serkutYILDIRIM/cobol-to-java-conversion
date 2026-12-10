@@ -19,4 +19,35 @@ public class OrderProcessingService {
     public OrderProcessingRunResponse run() {
         return process(EmbeddedOrders.orders());
     }
+
+    OrderProcessingRunResponse process(List<CustomerOrder> orders) {
+        // The source table holds five entries; within that bound no counter or
+        // total can overflow, so no truncation behavior has to be defined.
+        if (orders.size() > EmbeddedOrders.ORDER_COUNT) {
+            throw new IllegalArgumentException("The order table holds at most "
+                    + EmbeddedOrders.ORDER_COUNT + " orders");
+        }
+        var results = new ArrayList<OrderResult>();
+        int processed = 0;
+        int cancelled = 0;
+        int rejected = 0;
+        BigDecimal totalSubtotal = ZERO;
+        BigDecimal totalDiscount = ZERO;
+        BigDecimal totalTax = ZERO;
+        BigDecimal totalSales = ZERO;
+
+        for (CustomerOrder order : orders) {
+            if (order.isCancelled()) {
+                cancelled++;
+                results.add(unprocessed(order, Outcome.CANCELLED, null));
+                continue;
+            }
+            String rejectionReason = rejectionReason(order);
+            if (rejectionReason != null) {
+                rejected++;
+                results.add(unprocessed(order, Outcome.REJECTED, rejectionReason));
+                continue;
+            }
+        }
+
 }
