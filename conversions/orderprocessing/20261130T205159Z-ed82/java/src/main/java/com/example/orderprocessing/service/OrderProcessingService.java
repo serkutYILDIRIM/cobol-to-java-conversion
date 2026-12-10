@@ -37,4 +37,9 @@ public class OrderProcessingService {
         BigDecimal totalSales = ZERO;
 
         for (CustomerOrder order : orders) {
+            if (order.isCancelled()) {
+                cancelled++;
+                results.add(unprocessed(order, Outcome.CANCELLED, null));
+                continue;
+            }
 }
