@@ -42,4 +42,9 @@ public class OrderProcessingService {
                 results.add(unprocessed(order, Outcome.CANCELLED, null));
                 continue;
             }
+            String rejectionReason = rejectionReason(order);
+            if (rejectionReason != null) {
+                continue;
+            }        }
+
 }
