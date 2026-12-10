@@ -19,4 +19,13 @@ public class OrderProcessingService {
     public OrderProcessingRunResponse run() {
         return process(EmbeddedOrders.orders());
     }
+
+    OrderProcessingRunResponse process(List<CustomerOrder> orders) {
+        // The source table holds five entries; within that bound no counter or
+        // total can overflow, so no truncation behavior has to be defined.
+        if (orders.size() > EmbeddedOrders.ORDER_COUNT) {
+            throw new IllegalArgumentException("The order table holds at most "
+                    + EmbeddedOrders.ORDER_COUNT + " orders");
+        }
+
 }
