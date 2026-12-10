@@ -27,5 +27,13 @@ public class OrderProcessingService {
             throw new IllegalArgumentException("The order table holds at most "
                     + EmbeddedOrders.ORDER_COUNT + " orders");
         }
+        var results = new ArrayList<OrderResult>();
+        int processed = 0;
+        int cancelled = 0;
+        int rejected = 0;
+        BigDecimal totalSubtotal = ZERO;
+        BigDecimal totalDiscount = ZERO;
+        BigDecimal totalTax = ZERO;
+        BigDecimal totalSales = ZERO;
 
 }
