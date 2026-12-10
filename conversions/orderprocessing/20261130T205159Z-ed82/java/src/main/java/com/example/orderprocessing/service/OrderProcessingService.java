@@ -44,7 +44,10 @@ public class OrderProcessingService {
             }
             String rejectionReason = rejectionReason(order);
             if (rejectionReason != null) {
+                rejected++;
+                results.add(unprocessed(order, Outcome.REJECTED, rejectionReason));
                 continue;
-            }        }
+            }
+        }
 
 }
