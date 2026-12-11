@@ -1,6 +1,18 @@
 package com.example.orderprocessing.service;
 
+import com.example.orderprocessing.dto.OrderProcessingRunResponse;
+import com.example.orderprocessing.dto.OrderProcessingRunResponse.OrderResult;
+import com.example.orderprocessing.dto.OrderProcessingRunResponse.Outcome;
+import com.example.orderprocessing.dto.OrderProcessingRunResponse.Summary;
+import com.example.orderprocessing.mapper.OrderReportFormatter;
+import com.example.orderprocessing.model.CustomerOrder;
+import com.example.orderprocessing.model.EmbeddedOrders;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
 import org.springframework.stereotype.Service;
+
 @Service
 public class OrderProcessingService {
     private static final BigDecimal DISCOUNT_THRESHOLD = new BigDecimal("500");
@@ -45,7 +57,7 @@ public class OrderProcessingService {
                 rejected++;
                 results.add(unprocessed(order, Outcome.REJECTED, rejectionReason));
                 continue;
-            },
+            }
             BigDecimal subtotal = order.unitPrice().multiply(BigDecimal.valueOf(order.quantity()));
             BigDecimal discount = subtotal.compareTo(DISCOUNT_THRESHOLD) >= 0
                     ? rounded(subtotal.multiply(DISCOUNT_RATE)) : ZERO;
