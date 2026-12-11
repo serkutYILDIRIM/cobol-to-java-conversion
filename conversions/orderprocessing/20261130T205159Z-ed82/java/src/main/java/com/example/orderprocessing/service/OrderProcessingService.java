@@ -68,4 +68,8 @@ public class OrderProcessingService {
         return new OrderProcessingRunResponse(results, summary, formatter.format(results, summary));
     }
 
+    // Order of checks follows the source EVALUATE, after the cancelled branch.
+    private static String rejectionReason(CustomerOrder order) {
+
+    }
 }
