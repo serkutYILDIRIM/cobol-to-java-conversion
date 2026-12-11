@@ -1,8 +1,6 @@
 package com.example.orderprocessing.service;
 
 import org.springframework.stereotype.Service;
-import java.math.BigDecimal;
-import java.util.List;
 @Service
 public class OrderProcessingService {
     private static final BigDecimal DISCOUNT_THRESHOLD = new BigDecimal("500");
@@ -47,13 +45,23 @@ public class OrderProcessingService {
                 rejected++;
                 results.add(unprocessed(order, Outcome.REJECTED, rejectionReason));
                 continue;
-            }
+            },
             BigDecimal subtotal = order.unitPrice().multiply(BigDecimal.valueOf(order.quantity()));
             BigDecimal discount = subtotal.compareTo(DISCOUNT_THRESHOLD) >= 0
                     ? rounded(subtotal.multiply(DISCOUNT_RATE)) : ZERO;
             BigDecimal taxable = subtotal.subtract(discount);
             BigDecimal tax = rounded(taxable.multiply(TAX_RATE));
             BigDecimal orderTotal = taxable.add(tax);
+
+            processed++;
+            totalSubtotal = totalSubtotal.add(subtotal);
+            totalDiscount = totalDiscount.add(discount);
+            totalTax = totalTax.add(tax);
+            totalSales = totalSales.add(orderTotal);
+            results.add(new OrderResult(order.orderId(), order.displayCustomerName(),
+                    order.displayProductName(), order.quantity(), order.unitPrice(),
+                    Outcome.PROCESSED, null, subtotal, discount, tax, orderTotal));
         }
+    }
 
 }
