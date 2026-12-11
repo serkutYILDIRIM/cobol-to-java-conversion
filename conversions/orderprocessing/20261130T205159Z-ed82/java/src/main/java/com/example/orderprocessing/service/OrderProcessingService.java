@@ -48,6 +48,12 @@ public class OrderProcessingService {
                 results.add(unprocessed(order, Outcome.REJECTED, rejectionReason));
                 continue;
             }
+            BigDecimal subtotal = order.unitPrice().multiply(BigDecimal.valueOf(order.quantity()));
+            BigDecimal discount = subtotal.compareTo(DISCOUNT_THRESHOLD) >= 0
+                    ? rounded(subtotal.multiply(DISCOUNT_RATE)) : ZERO;
+            BigDecimal taxable = subtotal.subtract(discount);
+            BigDecimal tax = rounded(taxable.multiply(TAX_RATE));
+            BigDecimal orderTotal = taxable.add(tax);
         }
 
 }
