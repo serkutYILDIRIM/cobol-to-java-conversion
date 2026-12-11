@@ -62,6 +62,10 @@ public class OrderProcessingService {
                     order.displayProductName(), order.quantity(), order.unitPrice(),
                     Outcome.PROCESSED, null, subtotal, discount, tax, orderTotal));
         }
+
+        var summary = new Summary(processed, cancelled, rejected,
+                totalSubtotal, totalDiscount, totalTax, totalSales);
+        return new OrderProcessingRunResponse(results, summary, formatter.format(results, summary));
     }
 
 }
