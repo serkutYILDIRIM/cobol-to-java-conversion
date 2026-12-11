@@ -81,4 +81,10 @@ public class OrderProcessingService {
         }
         return null;
     }
+
+    private static OrderResult unprocessed(CustomerOrder order, Outcome outcome, String reason) {
+        return new OrderResult(order.orderId(), order.displayCustomerName(),
+                order.displayProductName(), order.quantity(), order.unitPrice(),
+                outcome, reason, null, null, null, null);
+    }
 }
