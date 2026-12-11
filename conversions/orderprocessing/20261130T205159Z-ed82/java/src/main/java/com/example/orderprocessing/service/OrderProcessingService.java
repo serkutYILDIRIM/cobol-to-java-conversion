@@ -87,4 +87,9 @@ public class OrderProcessingService {
                 order.displayProductName(), order.quantity(), order.unitPrice(),
                 outcome, reason, null, null, null, null);
     }
+
+    // COBOL ROUNDED default: nearest, ties away from zero.
+    private static BigDecimal rounded(BigDecimal value) {
+        return value.setScale(2, RoundingMode.HALF_UP);
+    }
 }
