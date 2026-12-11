@@ -73,6 +73,9 @@ public class OrderProcessingService {
         if (!order.isActive()) {
             return "invalid status";
         }
+        if (order.quantity() == 0) {
+            return "quantity must be positive";
+        }
         return null;
     }
 }
