@@ -76,6 +76,9 @@ public class OrderProcessingService {
         if (order.quantity() == 0) {
             return "quantity must be positive";
         }
+        if (order.unitPrice().signum() == 0) {
+            return "price must be positive";
+        }
         return null;
     }
 }
