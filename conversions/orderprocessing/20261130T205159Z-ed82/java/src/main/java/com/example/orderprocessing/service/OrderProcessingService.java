@@ -70,6 +70,9 @@ public class OrderProcessingService {
 
     // Order of checks follows the source EVALUATE, after the cancelled branch.
     private static String rejectionReason(CustomerOrder order) {
-
+        if (!order.isActive()) {
+            return "invalid status";
+        }
+        return null;
     }
 }
