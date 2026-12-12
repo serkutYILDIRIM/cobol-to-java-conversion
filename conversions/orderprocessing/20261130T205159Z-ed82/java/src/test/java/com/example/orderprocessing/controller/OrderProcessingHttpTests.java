@@ -21,6 +21,15 @@ class OrderProcessingHttpTests {
             assertThat(json.read("$.orders[1].orderId", Integer.class)).isEqualTo(1002);
             assertThat(json.read("$.orders[1].customerName", String.class))
                     .isEqualTo("Sample Customer B");
+            assertThat(json.read("$.orders[1].outcome", String.class)).isEqualTo("PROCESSED");
+            assertThat(json.read("$.orders[1].discountAmount", Double.class)).isEqualTo(54.00);
+            assertThat(json.read("$.orders[1].orderTotal", Double.class)).isEqualTo(524.88);
+            assertThat(json.read("$.orders[2].outcome", String.class)).isEqualTo("CANCELLED");
+            assertThat(json.read("$.orders[2].orderTotal", Object.class)).isNull();
+            assertThat(json.read("$.orders[3].outcome", String.class)).isEqualTo("REJECTED");
+            assertThat(json.read("$.orders[3].rejectionReason", String.class))
+                    .isEqualTo("quantity must be positive");
+                    .isEqualTo("quantity must be positive");
         }
     }
 }
