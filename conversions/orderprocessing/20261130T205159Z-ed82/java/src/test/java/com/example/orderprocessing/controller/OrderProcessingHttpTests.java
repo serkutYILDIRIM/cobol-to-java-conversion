@@ -48,5 +48,13 @@ class OrderProcessingHttpTests {
 
     @Test
     void unsupportedMethodsAndRoutesAreNotSuccessfulRuns() throws Exception {
+        try (var client = HttpClient.newHttpClient()) {
+            var wrongMethod = HttpRequest.newBuilder(endpoint("/api/orders/runs")).GET().build();
+            assertThat(client.send(wrongMethod, HttpResponse.BodyHandlers.ofString()).statusCode())
+                    .isEqualTo(405);
+            var unknown = HttpRequest.newBuilder(endpoint("/api/orders/missing")).GET().build();
+            assertThat(client.send(unknown, HttpResponse.BodyHandlers.ofString()).statusCode())
+                    .isEqualTo(404);
+        }
     }
 }
