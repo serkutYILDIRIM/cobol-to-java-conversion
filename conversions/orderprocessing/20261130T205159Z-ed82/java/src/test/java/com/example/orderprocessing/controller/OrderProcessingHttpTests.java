@@ -16,6 +16,11 @@ class OrderProcessingHttpTests {
             assertThat(response.statusCode()).isEqualTo(200);
             assertThat(response.headers().firstValue("Content-Type").orElseThrow())
                     .startsWith("application/json");
+            var json = JsonPath.parse(response.body());
+            assertThat(json.read("$.orders.length()", Integer.class)).isEqualTo(5);
+            assertThat(json.read("$.orders[1].orderId", Integer.class)).isEqualTo(1002);
+            assertThat(json.read("$.orders[1].customerName", String.class))
+                    .isEqualTo("Sample Customer B");
         }
     }
 }
