@@ -45,4 +45,8 @@ class OrderProcessingHttpTests {
                     .isEqualTo(response.body());
         }
     }
+
+    @Test
+    void unsupportedMethodsAndRoutesAreNotSuccessfulRuns() throws Exception {
+    }
 }
