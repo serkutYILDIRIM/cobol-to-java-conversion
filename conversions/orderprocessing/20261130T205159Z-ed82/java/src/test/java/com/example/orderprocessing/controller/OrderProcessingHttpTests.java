@@ -29,7 +29,18 @@ class OrderProcessingHttpTests {
             assertThat(json.read("$.orders[3].outcome", String.class)).isEqualTo("REJECTED");
             assertThat(json.read("$.orders[3].rejectionReason", String.class))
                     .isEqualTo("quantity must be positive");
-                    .isEqualTo("quantity must be positive");
+            assertThat(json.read("$.summary.processed", Integer.class)).isEqualTo(3);
+            assertThat(json.read("$.summary.cancelled", Integer.class)).isEqualTo(1);
+            assertThat(json.read("$.summary.rejected", Integer.class)).isEqualTo(1);
+            assertThat(json.read("$.summary.totalSubtotal", Double.class)).isEqualTo(1215.00);
+            assertThat(json.read("$.summary.totalDiscount", Double.class)).isEqualTo(54.00);
+            assertThat(json.read("$.summary.totalTax", Double.class)).isEqualTo(92.88);
+            assertThat(json.read("$.summary.totalSales", Double.class)).isEqualTo(1253.88);
+            assertThat(json.read("$.report", String.class))
+                    .startsWith("-".repeat(50) + "\nCUSTOMER ORDER PROCESSING REPORT\n")
+                    .endsWith("Total sales: 1253.88\n" + "-".repeat(50) + "\n");
+            assertThat(client.send(request, HttpResponse.BodyHandlers.ofString()).body())
+                    .isEqualTo(response.body());
         }
     }
 }
