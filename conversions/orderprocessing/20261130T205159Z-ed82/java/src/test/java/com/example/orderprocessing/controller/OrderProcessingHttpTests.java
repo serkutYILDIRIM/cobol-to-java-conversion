@@ -72,4 +72,7 @@ class OrderProcessingHttpTests {
                 .doesNotContain("Private path", "C:\\", "stackTrace", "IllegalStateException");
     }
 
+    private URI endpoint(String path) {
+        return URI.create("http://localhost:" + port + path);
+    }
 }
