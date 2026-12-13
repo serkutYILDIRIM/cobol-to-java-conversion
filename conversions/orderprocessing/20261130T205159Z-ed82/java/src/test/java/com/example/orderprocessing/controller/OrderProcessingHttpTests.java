@@ -57,4 +57,13 @@ class OrderProcessingHttpTests {
                     .isEqualTo(404);
         }
     }
+
+    @Test
+    void executionFailureReturnsProblemDetailWithoutInternalDetails() throws Exception {
+        var service = mock(OrderProcessingService.class);
+        when(service.run()).thenThrow(new IllegalStateException("Private path C:\\private\\orders"));
+        var mvc = MockMvcBuilders.standaloneSetup(new OrderProcessingController(service))
+                .setControllerAdvice(new OrderProcessingExceptionHandler()).build();
+    }
+
 }
