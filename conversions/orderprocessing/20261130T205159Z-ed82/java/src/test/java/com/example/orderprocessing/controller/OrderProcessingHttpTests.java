@@ -1,8 +1,23 @@
 package com.example.orderprocessing.controller;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.example.orderprocessing.exception.OrderProcessingExceptionHandler;
+import com.example.orderprocessing.service.OrderProcessingService;
+import com.jayway.jsonpath.JsonPath;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class OrderProcessingHttpTests {
@@ -56,5 +71,23 @@ class OrderProcessingHttpTests {
             assertThat(client.send(unknown, HttpResponse.BodyHandlers.ofString()).statusCode())
                     .isEqualTo(404);
         }
+    }
+
+    @Test
+    void executionFailureReturnsProblemDetailWithoutInternalDetails() throws Exception {
+        var service = mock(OrderProcessingService.class);
+        when(service.run()).thenThrow(new IllegalStateException("Private path C:\\private\\orders"));
+        var mvc = MockMvcBuilders.standaloneSetup(new OrderProcessingController(service))
+                .setControllerAdvice(new OrderProcessingExceptionHandler()).build();
+        var response = mvc.perform(post("/api/orders/runs"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(response).contains("Order processing failed.")
+                .doesNotContain("Private path", "C:\\", "stackTrace", "IllegalStateException");
+    }
+
+    private URI endpoint(String path) {
+        return URI.create("http://localhost:" + port + path);
     }
 }
