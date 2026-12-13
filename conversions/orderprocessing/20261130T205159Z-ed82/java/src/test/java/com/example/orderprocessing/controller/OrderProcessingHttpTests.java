@@ -11,6 +11,7 @@ import com.example.orderprocessing.exception.OrderProcessingExceptionHandler;
 import com.example.orderprocessing.service.OrderProcessingService;
 import com.jayway.jsonpath.JsonPath;
 import java.net.URI;
+import java.net.http.HttpClient;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
