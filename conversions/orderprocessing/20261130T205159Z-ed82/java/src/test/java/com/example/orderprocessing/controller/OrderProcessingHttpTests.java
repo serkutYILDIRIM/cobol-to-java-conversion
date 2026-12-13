@@ -64,6 +64,12 @@ class OrderProcessingHttpTests {
         when(service.run()).thenThrow(new IllegalStateException("Private path C:\\private\\orders"));
         var mvc = MockMvcBuilders.standaloneSetup(new OrderProcessingController(service))
                 .setControllerAdvice(new OrderProcessingExceptionHandler()).build();
+        var response = mvc.perform(post("/api/orders/runs"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(response).contains("Order processing failed.")
+                .doesNotContain("Private path", "C:\\", "stackTrace", "IllegalStateException");
     }
 
 }
