@@ -55,6 +55,8 @@ class OrderReportFormatterTests {
                 "Total sales: 1253.88",
                 SEPARATOR,
                 "");
+
+        assertThat(new OrderProcessingService(formatter).run().report()).isEqualTo(expected);
     }
 
 }
