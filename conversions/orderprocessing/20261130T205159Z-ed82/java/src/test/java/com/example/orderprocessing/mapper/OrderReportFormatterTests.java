@@ -64,5 +64,7 @@ class OrderReportFormatterTests {
         var order = new OrderResult(7, "A", "B", 999, new BigDecimal("0.50"), Outcome.PROCESSED,
                 null, new BigDecimal("499.50"), new BigDecimal("0.00"),
                 new BigDecimal("39.96"), new BigDecimal("539.46"));
+        var summary = new Summary(1, 0, 0, new BigDecimal("9999999999.99"),
+                new BigDecimal("0.00"), new BigDecimal("0.05"), new BigDecimal("1234567.80"));
     }
 }
