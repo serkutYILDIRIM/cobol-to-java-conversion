@@ -66,5 +66,10 @@ class OrderReportFormatterTests {
                 new BigDecimal("39.96"), new BigDecimal("539.46"));
         var summary = new Summary(1, 0, 0, new BigDecimal("9999999999.99"),
                 new BigDecimal("0.00"), new BigDecimal("0.05"), new BigDecimal("1234567.80"));
+
+        assertThat(formatter.format(List.of(order), summary)).contains(
+                "Order:    0007\n", "Quantity: 999\n", "Unit price: 0.50\n",
+                "Discount:   0.00\n", "Subtotal:  9999999999.99\n", "Tax:       0.05\n",
+                "Total sales: 1234567.80\n");
     }
 }
