@@ -1,5 +1,15 @@
 package com.example.orderprocessing.mapper;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.example.orderprocessing.dto.OrderProcessingRunResponse.OrderResult;
+import com.example.orderprocessing.dto.OrderProcessingRunResponse.Outcome;
+import com.example.orderprocessing.dto.OrderProcessingRunResponse.Summary;
+import com.example.orderprocessing.service.OrderProcessingService;
+import java.math.BigDecimal;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
 class OrderReportFormatterTests {
     private static final String SEPARATOR = "-".repeat(50);
     private final OrderReportFormatter formatter = new OrderReportFormatter();
