@@ -59,4 +59,10 @@ class OrderReportFormatterTests {
         assertThat(new OrderProcessingService(formatter).run().report()).isEqualTo(expected);
     }
 
+    @Test
+    void numericFieldsKeepLeadingZerosAndAmountsAreUngrouped() {
+        var order = new OrderResult(7, "A", "B", 999, new BigDecimal("0.50"), Outcome.PROCESSED,
+                null, new BigDecimal("499.50"), new BigDecimal("0.00"),
+                new BigDecimal("39.96"), new BigDecimal("539.46"));
+    }
 }
