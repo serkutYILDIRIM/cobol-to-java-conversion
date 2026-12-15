@@ -32,6 +32,12 @@ class CustomerOrderTests {
     void embeddedOrdersMatchTheSourceLiterals() {
         assertThat(EmbeddedOrders.orders()).hasSize(EmbeddedOrders.ORDER_COUNT);
         CustomerOrder fourth = EmbeddedOrders.orders().get(3);
-
+        assertThat(fourth.orderId()).isEqualTo(1004);
+        assertThat(fourth.displayCustomerName()).isEqualTo("Sample Customer D");
+        assertThat(fourth.displayProductName()).isEqualTo("Notebook");
+        assertThat(fourth.quantity()).isZero();
+        assertThat(fourth.unitPrice()).isEqualTo(new BigDecimal("8.50"));
+        assertThat(fourth.isActive()).isTrue();
+        assertThat(EmbeddedOrders.orders().get(2).isCancelled()).isTrue();
     }
 }
