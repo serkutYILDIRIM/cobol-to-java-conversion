@@ -1,5 +1,10 @@
 package com.example.orderprocessing.model;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+
+import java.math.BigDecimal;
+import org.junit.jupiter.api.Test;
 
 class CustomerOrderTests {
     @Test
