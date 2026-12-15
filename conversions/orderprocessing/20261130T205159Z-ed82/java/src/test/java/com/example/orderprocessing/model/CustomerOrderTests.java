@@ -30,5 +30,8 @@ class CustomerOrderTests {
 
     @Test
     void embeddedOrdersMatchTheSourceLiterals() {
+        assertThat(EmbeddedOrders.orders()).hasSize(EmbeddedOrders.ORDER_COUNT);
+        CustomerOrder fourth = EmbeddedOrders.orders().get(3);
+
     }
 }
