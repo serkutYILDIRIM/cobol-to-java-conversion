@@ -20,6 +20,12 @@ class CustomerOrderTests {
                 () -> new CustomerOrder(10000, "", "", 1, price, 'A'));
         assertThatIllegalArgumentException().isThrownBy(
                 () -> new CustomerOrder(1, "", "", 1000, price, 'A'));
+        assertThatIllegalArgumentException().isThrownBy(
+                () -> new CustomerOrder(1, "", "", 1, new BigDecimal("100000.00"), 'A'));
+        assertThatIllegalArgumentException().isThrownBy(
+                () -> new CustomerOrder(1, "", "", 1, new BigDecimal("1.005"), 'A'));
+        assertThatIllegalArgumentException().isThrownBy(
+                () -> new CustomerOrder(1, "x".repeat(26), "", 1, price, 'A'));
     }
 
 }
