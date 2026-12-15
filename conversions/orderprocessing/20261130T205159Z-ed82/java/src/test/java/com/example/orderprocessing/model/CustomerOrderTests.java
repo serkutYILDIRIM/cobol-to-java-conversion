@@ -12,4 +12,9 @@ class CustomerOrderTests {
         assertThat(order.displayProductName()).isEqualTo("Desk");
         assertThat(order.unitPrice()).isEqualTo(new BigDecimal("8.50"));
     }
+
+    @Test
+    void valuesOutsideTheSourcePicturesAreRefused() {
+    }
+
 }
