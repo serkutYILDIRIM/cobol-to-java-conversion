@@ -15,6 +15,11 @@ class CustomerOrderTests {
 
     @Test
     void valuesOutsideTheSourcePicturesAreRefused() {
+        BigDecimal price = new BigDecimal("1.00");
+        assertThatIllegalArgumentException().isThrownBy(
+                () -> new CustomerOrder(10000, "", "", 1, price, 'A'));
+        assertThatIllegalArgumentException().isThrownBy(
+                () -> new CustomerOrder(1, "", "", 1000, price, 'A'));
     }
 
 }
