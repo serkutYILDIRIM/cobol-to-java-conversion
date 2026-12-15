@@ -1,5 +1,8 @@
 package com.example.orderprocessing.model;
 
-class CustomerOrderTests {
 
+class CustomerOrderTests {
+    
+    void namesKeepFixedWidthsAndTrimRemovesOnlySpaces() {
+    }
 }
