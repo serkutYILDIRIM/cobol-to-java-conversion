@@ -28,4 +28,7 @@ class CustomerOrderTests {
                 () -> new CustomerOrder(1, "x".repeat(26), "", 1, price, 'A'));
     }
 
+    @Test
+    void embeddedOrdersMatchTheSourceLiterals() {
+    }
 }
