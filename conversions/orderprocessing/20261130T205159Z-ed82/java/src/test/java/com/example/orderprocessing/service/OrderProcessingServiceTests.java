@@ -25,5 +25,9 @@ class OrderProcessingServiceTests {
         OrderResult rejected = response.orders().get(3);
         assertThat(rejected.rejectionReason()).isEqualTo("quantity must be positive");
         assertThat(rejected.subtotal()).isNull();
+
+        assertThat(response.summary()).isEqualTo(new Summary(3, 1, 1,
+                new BigDecimal("1215.00"), new BigDecimal("54.00"),
+                new BigDecimal("92.88"), new BigDecimal("1253.88")));
     }
 }
