@@ -12,5 +12,10 @@ class OrderProcessingServiceTests {
         assertThat(response.orders()).extracting(OrderResult::outcome).containsExactly(
                 Outcome.PROCESSED, Outcome.PROCESSED, Outcome.CANCELLED,
                 Outcome.REJECTED, Outcome.PROCESSED);
+        assertAmounts(response.orders().get(0), "375.00", "0.00", "30.00", "405.00");
+        assertAmounts(response.orders().get(1), "540.00", "54.00", "38.88", "524.88");
+        assertAmounts(response.orders().get(4), "300.00", "0.00", "24.00", "324.00");
+        assertThat(response.orders().get(0).customerName()).isEqualTo("Sample Customer A");
+        assertThat(response.orders().get(0).productName()).isEqualTo("Office Chair");
     }
 }
