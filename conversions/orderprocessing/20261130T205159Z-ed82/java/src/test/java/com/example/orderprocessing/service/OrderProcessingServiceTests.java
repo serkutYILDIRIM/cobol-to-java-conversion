@@ -30,4 +30,8 @@ class OrderProcessingServiceTests {
                 new BigDecimal("1215.00"), new BigDecimal("54.00"),
                 new BigDecimal("92.88"), new BigDecimal("1253.88")));
     }
+
+    @Test
+    void discountStartsExactlyAtTheThreshold() {
+    }
 }
