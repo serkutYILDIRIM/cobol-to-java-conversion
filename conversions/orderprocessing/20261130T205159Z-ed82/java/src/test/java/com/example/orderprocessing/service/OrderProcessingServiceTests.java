@@ -1,0 +1,40 @@
+package com.example.orderprocessing.service;
+class OrderProcessingServiceTests {
+    private final OrderProcessingService service =
+            new OrderProcessingService(new OrderReportFormatter());
+
+    @Test
+    void embeddedBatchProducesSourceDerivedResults() {
+        OrderProcessingRunResponse response = service.run();
+
+        assertThat(response.orders()).extracting(OrderResult::orderId)
+                .containsExactly(1001, 1002, 1003, 1004, 1005);
+        assertThat(response.orders()).extracting(OrderResult::outcome).containsExactly(
+                Outcome.PROCESSED, Outcome.PROCESSED, Outcome.CANCELLED,
+                Outcome.REJECTED, Outcome.PROCESSED);
+        assertAmounts(response.orders().get(0), "375.00", "0.00", "30.00", "405.00");
+        assertAmounts(response.orders().get(1), "540.00", "54.00", "38.88", "524.88");
+        assertAmounts(response.orders().get(4), "300.00", "0.00", "24.00", "324.00");
+        assertThat(response.orders().get(0).customerName()).isEqualTo("Sample Customer A");
+        assertThat(response.orders().get(0).productName()).isEqualTo("Office Chair");
+
+        OrderResult cancelled = response.orders().get(2);
+        assertThat(cancelled.rejectionReason()).isNull();
+        assertThat(cancelled.subtotal()).isNull();
+        assertThat(cancelled.orderTotal()).isNull();
+        OrderResult rejected = response.orders().get(3);
+        assertThat(rejected.rejectionReason()).isEqualTo("quantity must be positive");
+        assertThat(rejected.subtotal()).isNull();
+
+        assertThat(response.summary()).isEqualTo(new Summary(3, 1, 1,
+                new BigDecimal("1215.00"), new BigDecimal("54.00"),
+                new BigDecimal("92.88"), new BigDecimal("1253.88")));
+    }
+
+    @Test
+    void discountStartsExactlyAtTheThreshold() {
+        assertAmounts(single(1, "499.99"), "499.99", "0.00", "40.00", "539.99");
+        assertAmounts(single(1, "500.00"), "500.00", "50.00", "36.00", "486.00");
+        assertAmounts(single(2, "250.00"), "500.00", "50.00", "36.00", "486.00");
+    }
+}
