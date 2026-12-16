@@ -33,5 +33,8 @@ class OrderProcessingServiceTests {
 
     @Test
     void discountStartsExactlyAtTheThreshold() {
+        assertAmounts(single(1, "499.99"), "499.99", "0.00", "40.00", "539.99");
+        assertAmounts(single(1, "500.00"), "500.00", "50.00", "36.00", "486.00");
+        assertAmounts(single(2, "250.00"), "500.00", "50.00", "36.00", "486.00");
     }
 }
