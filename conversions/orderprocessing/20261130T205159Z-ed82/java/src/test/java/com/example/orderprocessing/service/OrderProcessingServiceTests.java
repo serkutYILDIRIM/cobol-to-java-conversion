@@ -17,5 +17,13 @@ class OrderProcessingServiceTests {
         assertAmounts(response.orders().get(4), "300.00", "0.00", "24.00", "324.00");
         assertThat(response.orders().get(0).customerName()).isEqualTo("Sample Customer A");
         assertThat(response.orders().get(0).productName()).isEqualTo("Office Chair");
+
+        OrderResult cancelled = response.orders().get(2);
+        assertThat(cancelled.rejectionReason()).isNull();
+        assertThat(cancelled.subtotal()).isNull();
+        assertThat(cancelled.orderTotal()).isNull();
+        OrderResult rejected = response.orders().get(3);
+        assertThat(rejected.rejectionReason()).isEqualTo("quantity must be positive");
+        assertThat(rejected.subtotal()).isNull();
     }
 }
