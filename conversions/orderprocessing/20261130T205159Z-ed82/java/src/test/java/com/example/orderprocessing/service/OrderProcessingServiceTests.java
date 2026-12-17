@@ -40,5 +40,7 @@ class OrderProcessingServiceTests {
 
     @Test
     void discountAndTaxRoundHalfUpToCents() {
+        // 500.05 * 0.10 = 50.005 -> 50.01; 450.04 * 0.08 = 36.0032 -> 36.00
+        assertAmounts(single(1, "500.05"), "500.05", "50.01", "36.00", "486.04");
     }
 }
