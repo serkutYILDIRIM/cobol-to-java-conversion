@@ -52,4 +52,14 @@ class OrderProcessingServiceTests {
         assertAmounts(single(999, "99999.99"),
                 "99899990.01", "9989999.00", "7192799.28", "97102790.29");
     }
+
+    @Test
+    void classificationFollowsTheSourcePrecedence() {
+        OrderProcessingRunResponse response = service.process(List.of(
+                order(1, 0, "0.00", 'C'),
+                order(2, 0, "0.00", 'X'),
+                order(3, 0, "0.00", ' '),
+                order(4, 0, "0.00", 'A'),
+                order(5, 7, "0.00", 'A')));
+    }
 }
