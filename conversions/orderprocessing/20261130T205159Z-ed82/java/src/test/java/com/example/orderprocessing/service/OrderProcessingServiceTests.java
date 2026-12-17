@@ -42,5 +42,8 @@ class OrderProcessingServiceTests {
     void discountAndTaxRoundHalfUpToCents() {
         // 500.05 * 0.10 = 50.005 -> 50.01; 450.04 * 0.08 = 36.0032 -> 36.00
         assertAmounts(single(1, "500.05"), "500.05", "50.01", "36.00", "486.04");
+        // 0.07 * 0.08 = 0.0056 -> 0.01; 0.06 * 0.08 = 0.0048 -> 0.00
+        assertAmounts(single(1, "0.07"), "0.07", "0.00", "0.01", "0.08");
+        assertAmounts(single(1, "0.06"), "0.06", "0.00", "0.00", "0.06");
     }
 }
