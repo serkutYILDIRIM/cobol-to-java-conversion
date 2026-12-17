@@ -74,4 +74,10 @@ class OrderProcessingServiceTests {
                 "Order 0002 rejected: invalid status\n",
                 "Order 0005 rejected: price must be positive\n");
     }
+
+    @Test
+    void moreOrdersThanTheSourceTableHoldsAreRefused() {
+        assertThatIllegalArgumentException().isThrownBy(
+                () -> service.process(Collections.nCopies(6, order(1, 1, "1.00", 'A'))));
+    }
 }
