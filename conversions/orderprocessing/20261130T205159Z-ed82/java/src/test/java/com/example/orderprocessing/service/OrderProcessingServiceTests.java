@@ -61,5 +61,12 @@ class OrderProcessingServiceTests {
                 order(3, 0, "0.00", ' '),
                 order(4, 0, "0.00", 'A'),
                 order(5, 7, "0.00", 'A')));
+
+        assertThat(response.orders()).extracting(OrderResult::outcome).containsExactly(
+                Outcome.CANCELLED, Outcome.REJECTED, Outcome.REJECTED,
+                Outcome.REJECTED, Outcome.REJECTED);
+        assertThat(response.orders()).extracting(OrderResult::rejectionReason).containsExactly(
+                null, "invalid status", "invalid status",
+                "quantity must be positive", "price must be positive");
     }
 }
