@@ -68,5 +68,10 @@ class OrderProcessingServiceTests {
         assertThat(response.orders()).extracting(OrderResult::rejectionReason).containsExactly(
                 null, "invalid status", "invalid status",
                 "quantity must be positive", "price must be positive");
+        BigDecimal zero = new BigDecimal("0.00");
+        assertThat(response.summary()).isEqualTo(new Summary(0, 1, 4, zero, zero, zero, zero));
+        assertThat(response.report()).contains(
+                "Order 0002 rejected: invalid status\n",
+                "Order 0005 rejected: price must be positive\n");
     }
 }
