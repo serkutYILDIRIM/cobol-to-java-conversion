@@ -46,4 +46,10 @@ class OrderProcessingServiceTests {
         assertAmounts(single(1, "0.07"), "0.07", "0.00", "0.01", "0.08");
         assertAmounts(single(1, "0.06"), "0.06", "0.00", "0.00", "0.06");
     }
+
+    @Test
+    void largestFieldValuesStayWithinTheSourcePictures() {
+        assertAmounts(single(999, "99999.99"),
+                "99899990.01", "9989999.00", "7192799.28", "97102790.29");
+    }
 }
