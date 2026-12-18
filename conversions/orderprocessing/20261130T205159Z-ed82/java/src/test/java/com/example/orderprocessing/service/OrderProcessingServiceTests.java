@@ -106,5 +106,7 @@ class OrderProcessingServiceTests {
     }
 
     private static CustomerOrder order(int id, int quantity, String unitPrice, char status) {
+        return new CustomerOrder(id, "Customer", "Product", quantity,
+                new BigDecimal(unitPrice), status);
     }
 }
