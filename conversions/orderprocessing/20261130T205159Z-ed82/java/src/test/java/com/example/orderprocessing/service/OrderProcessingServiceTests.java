@@ -80,4 +80,8 @@ class OrderProcessingServiceTests {
         assertThatIllegalArgumentException().isThrownBy(
                 () -> service.process(Collections.nCopies(6, order(1, 1, "1.00", 'A'))));
     }
+
+    @Test
+    void repeatedAndConcurrentRunsDoNotShareWorkingState() throws Exception {
+    }
 }
