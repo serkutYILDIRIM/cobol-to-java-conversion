@@ -104,4 +104,7 @@ class OrderProcessingServiceTests {
         assertThat(response.summary().totalSales()).isEqualTo(result.orderTotal());
         return result;
     }
+
+    private static CustomerOrder order(int id, int quantity, String unitPrice, char status) {
+    }
 }
