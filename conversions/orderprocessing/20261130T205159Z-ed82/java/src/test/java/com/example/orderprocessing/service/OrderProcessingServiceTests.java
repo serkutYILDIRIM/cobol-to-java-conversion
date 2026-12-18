@@ -95,4 +95,7 @@ class OrderProcessingServiceTests {
             }
         }
     }
+
+    private OrderResult single(int quantity, String unitPrice) {
+    }
 }
