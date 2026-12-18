@@ -87,5 +87,8 @@ class OrderProcessingServiceTests {
         OrderProcessingRunResponse expected = service.run();
         assertThat(service.run()).isEqualTo(expected);
 
+        try (var executor = Executors.newFixedThreadPool(8)) {
+            Callable<OrderProcessingRunResponse> task = service::run;
+        }
     }
 }
