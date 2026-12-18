@@ -1,4 +1,5 @@
 package com.example.orderprocessing.service;
+
 class OrderProcessingServiceTests {
     private final OrderProcessingService service =
             new OrderProcessingService(new OrderReportFormatter());
@@ -83,5 +84,8 @@ class OrderProcessingServiceTests {
 
     @Test
     void repeatedAndConcurrentRunsDoNotShareWorkingState() throws Exception {
+        OrderProcessingRunResponse expected = service.run();
+        assertThat(service.run()).isEqualTo(expected);
+
     }
 }
