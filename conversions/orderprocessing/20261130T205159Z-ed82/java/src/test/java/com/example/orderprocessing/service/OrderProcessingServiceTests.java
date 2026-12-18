@@ -89,6 +89,10 @@ class OrderProcessingServiceTests {
 
         try (var executor = Executors.newFixedThreadPool(8)) {
             Callable<OrderProcessingRunResponse> task = service::run;
+            for (Future<OrderProcessingRunResponse> result
+                    : executor.invokeAll(Collections.nCopies(200, task))) {
+                assertThat(result.get()).isEqualTo(expected);
+            }
         }
     }
 }
