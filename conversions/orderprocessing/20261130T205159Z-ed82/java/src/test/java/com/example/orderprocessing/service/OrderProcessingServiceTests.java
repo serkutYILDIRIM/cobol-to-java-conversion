@@ -99,5 +99,9 @@ class OrderProcessingServiceTests {
     private OrderResult single(int quantity, String unitPrice) {
         OrderProcessingRunResponse response =
                 service.process(List.of(order(1, quantity, unitPrice, 'A')));
+        assertThat(response.summary().processed()).isEqualTo(1);
+        OrderResult result = response.orders().getFirst();
+        assertThat(response.summary().totalSales()).isEqualTo(result.orderTotal());
+        return result;
     }
 }
