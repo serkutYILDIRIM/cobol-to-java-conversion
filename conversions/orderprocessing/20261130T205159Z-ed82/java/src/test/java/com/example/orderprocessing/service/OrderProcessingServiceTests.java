@@ -1,4 +1,5 @@
 package com.example.orderprocessing.service;
+
 class OrderProcessingServiceTests {
     private final OrderProcessingService service =
             new OrderProcessingService(new OrderReportFormatter());
@@ -79,5 +80,33 @@ class OrderProcessingServiceTests {
     void moreOrdersThanTheSourceTableHoldsAreRefused() {
         assertThatIllegalArgumentException().isThrownBy(
                 () -> service.process(Collections.nCopies(6, order(1, 1, "1.00", 'A'))));
+    }
+
+    @Test
+    void repeatedAndConcurrentRunsDoNotShareWorkingState() throws Exception {
+        OrderProcessingRunResponse expected = service.run();
+        assertThat(service.run()).isEqualTo(expected);
+
+        try (var executor = Executors.newFixedThreadPool(8)) {
+            Callable<OrderProcessingRunResponse> task = service::run;
+            for (Future<OrderProcessingRunResponse> result
+                    : executor.invokeAll(Collections.nCopies(200, task))) {
+                assertThat(result.get()).isEqualTo(expected);
+            }
+        }
+    }
+
+    private OrderResult single(int quantity, String unitPrice) {
+        OrderProcessingRunResponse response =
+                service.process(List.of(order(1, quantity, unitPrice, 'A')));
+        assertThat(response.summary().processed()).isEqualTo(1);
+        OrderResult result = response.orders().getFirst();
+        assertThat(response.summary().totalSales()).isEqualTo(result.orderTotal());
+        return result;
+    }
+
+    private static CustomerOrder order(int id, int quantity, String unitPrice, char status) {
+        return new CustomerOrder(id, "Customer", "Product", quantity,
+                new BigDecimal(unitPrice), status);
     }
 }
