@@ -97,5 +97,7 @@ class OrderProcessingServiceTests {
     }
 
     private OrderResult single(int quantity, String unitPrice) {
+        OrderProcessingRunResponse response =
+                service.process(List.of(order(1, quantity, unitPrice, 'A')));
     }
 }
