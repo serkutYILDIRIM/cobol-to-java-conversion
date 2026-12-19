@@ -67,3 +67,37 @@ state and is not a selectable transaction entry point.
 
 None: no COPY/REPLACE, CALL, SQL, CICS, files, or FILE STATUS. Consequently there
 is no EOF handling, no missing artifact, and no DAO in the Java application.
+
+## Business rules and semantic risks
+
+- Subtotal = quantity x unit price (130-131). Maximum 999 x 99999.99 =
+  99,899,990.01, which fits 9(8)V99; no truncation is possible.
+- Discount = subtotal x 0.10 `ROUNDED` when subtotal >= 500, otherwise zero
+  (132-135). The product has three decimals; rounding is half away from zero.
+- Taxable = subtotal - discount; tax = taxable x 0.08 `ROUNDED`; order total =
+  taxable + tax (136-138). The maximum order total, 97,102,790.29, fits.
+- Totals accumulate only for processed orders (140-145). With five table entries
+  the 9(3) counters and 9(10)V99 totals cannot overflow. The Java service
+  therefore rejects more than five orders instead of inventing overflow behavior.
+- Classification precedence is as listed above; a cancelled order with zero
+  quantity is reported as cancelled, not rejected. A space status is "invalid".
+- With the embedded data, branches 2 (invalid status) and 4 (zero price) are
+  never executed; they are still converted and tested from source inspection.
+- `TRIM` removes leading and trailing spaces only. Amounts are edited with
+  `Z(9)9.99` and trimmed, so zero prints as `0.00`.
+- Line 161 has no space after the colon: `Order total:405.00`. This is preserved.
+- An all-space name passed to `TRIM` is not reachable with the embedded data and
+  its runtime result was not observed; Java yields an empty string (D4).
+
+Source-derived results for the embedded data:
+
+| Order | Outcome | Subtotal | Discount | Tax | Total |
+| --- | --- | --- | --- | --- | --- |
+| 1001 | processed | 375.00 | 0.00 | 30.00 | 405.00 |
+| 1002 | processed | 540.00 | 54.00 | 38.88 | 524.88 |
+| 1003 | cancelled | | | | |
+| 1004 | rejected: quantity must be positive | | | | |
+| 1005 | processed | 300.00 | 0.00 | 24.00 | 324.00 |
+
+Summary: processed 3, cancelled 1, rejected 1; subtotal 1215.00, discount 54.00,
+tax 92.88, total sales 1253.88.
