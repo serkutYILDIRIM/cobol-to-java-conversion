@@ -62,3 +62,8 @@ There is no GO TO, PERFORM THRU, or fall-through between paragraphs: every
 paragraph is reached only by PERFORM and `STOP RUN` precedes the first paragraph
 boundary. There is no transaction-type dispatch; the EVALUATE classifies order
 state and is not a selectable transaction entry point.
+
+## External dependencies and I/O
+
+None: no COPY/REPLACE, CALL, SQL, CICS, files, or FILE STATUS. Consequently there
+is no EOF handling, no missing artifact, and no DAO in the Java application.
