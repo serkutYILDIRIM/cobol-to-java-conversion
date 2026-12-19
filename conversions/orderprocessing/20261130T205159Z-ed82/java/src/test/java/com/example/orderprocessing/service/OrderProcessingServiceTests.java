@@ -1,5 +1,22 @@
 package com.example.orderprocessing.service;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+
+import com.example.orderprocessing.dto.OrderProcessingRunResponse;
+import com.example.orderprocessing.dto.OrderProcessingRunResponse.OrderResult;
+import com.example.orderprocessing.dto.OrderProcessingRunResponse.Outcome;
+import com.example.orderprocessing.dto.OrderProcessingRunResponse.Summary;
+import com.example.orderprocessing.mapper.OrderReportFormatter;
+import com.example.orderprocessing.model.CustomerOrder;
+import java.math.BigDecimal;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import org.junit.jupiter.api.Test;
+
 class OrderProcessingServiceTests {
     private final OrderProcessingService service =
             new OrderProcessingService(new OrderReportFormatter());
@@ -108,5 +125,14 @@ class OrderProcessingServiceTests {
     private static CustomerOrder order(int id, int quantity, String unitPrice, char status) {
         return new CustomerOrder(id, "Customer", "Product", quantity,
                 new BigDecimal(unitPrice), status);
+    }
+
+    private static void assertAmounts(OrderResult result, String subtotal, String discount,
+                                      String tax, String total) {
+        assertThat(result.outcome()).isEqualTo(Outcome.PROCESSED);
+        assertThat(result.subtotal()).isEqualTo(new BigDecimal(subtotal));
+        assertThat(result.discountAmount()).isEqualTo(new BigDecimal(discount));
+        assertThat(result.taxAmount()).isEqualTo(new BigDecimal(tax));
+        assertThat(result.orderTotal()).isEqualTo(new BigDecimal(total));
     }
 }
