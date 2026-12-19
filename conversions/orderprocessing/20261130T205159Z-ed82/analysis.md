@@ -16,3 +16,26 @@ All line references are to
 - Assumptions, not source facts: ASCII-compatible encoding; GnuCOBOL default
   numeric DISPLAY and `ROUNDED` behavior (nearest, ties away from zero).
 
+## Data definitions
+
+| Source field | PIC / definition | Initialization / conditions | Java representation |
+| --- | --- | --- | --- |
+| `order-count` (16) | level 78, value 5 | Table size and loop bound | `EmbeddedOrders.ORDER_COUNT` |
+| `discount-threshold` (17) | level 78, 500 | Inclusive lower bound (`>=`, 132) | `BigDecimal("500")` |
+| `discount-rate` (18) | level 78, 0.10 | | `BigDecimal("0.10")` |
+| `tax-rate` (19) | level 78, 0.08 | | `BigDecimal("0.08")` |
+| `customer-order` (22) | OCCURS 5 | `INITIALIZE` (60), then literal moves | `List<CustomerOrder>` |
+| `order-id` (23) | 9(4) unsigned | Displayed with leading zeros | `int` 0..9999 |
+| `customer-name` (24) | X(25) | Space padded; `TRIM` on output | 25-character `String` |
+| `product-name` (25) | X(20) | Space padded; `TRIM` on output | 20-character `String` |
+| `order-quantity` (26) | 9(3) unsigned | Displayed as three digits | `int` 0..999 |
+| `unit-price` (27) | 9(5)V99 unsigned | | `BigDecimal` scale 2, 0..99999.99 |
+| `order-status` (28-30) | X; 88 `order-active` "A", `order-cancelled` "C" | Space after `INITIALIZE` | `char` |
+| `order-index` (32) | binary-long | Loop subscript 1..5 | Loop variable |
+| `processed/rejected/cancelled-count` (33-35) | 9(3), value zero | Displayed as three digits | Per-run `int` |
+| `subtotal`, `discount-amount`, `taxable-amount`, `tax-amount`, `order-total` (36-40) | 9(8)V99, value zero | Recomputed for every processed order | Local `BigDecimal` scale 2 |
+| `total-subtotal/discount/tax/sales` (41-44) | 9(10)V99, value zero | Accumulated | Per-run `BigDecimal` scale 2 |
+| `formatted-amount` (45) | `Z(9)9.99` | Always passed through `TRIM` | Plain decimal string, two decimals |
+| `separator-line` (46) | X(50), all "-" | | 50 hyphens |
+
+No REDEFINES, COMP-3, signed fields, or nested OCCURS exist.
