@@ -39,3 +39,26 @@ All line references are to
 | `separator-line` (46) | X(50), all "-" | | 50 hyphens |
 
 No REDEFINES, COMP-3, signed fields, or nested OCCURS exist.
+
+## Selected control flow and dependency closure
+
+Scope is the full program (decision D1), so every paragraph is included.
+
+1. `main-program` (49-57): `prepare-sample-data`, `print-header`, an inline
+   `PERFORM VARYING order-index FROM 1 BY 1 UNTIL order-index > 5` calling
+   `process-order`, then `print-summary` and `STOP RUN`.
+2. `prepare-sample-data` (59-94): `INITIALIZE`, then literal moves for five orders.
+3. `process-order` (102-127): `EVALUATE TRUE`, first matching branch wins:
+   1. cancelled status: count cancelled, print `Order <id> cancelled`;
+   2. status not active: count rejected, `rejected: invalid status`;
+   3. quantity = 0: count rejected, `rejected: quantity must be positive`;
+   4. unit price = 0: count rejected, `rejected: price must be positive`;
+   5. otherwise `calculate-order`, `update-totals`, `print-order`.
+   Each non-processed branch prints the separator line.
+4. `calculate-order` (129-138), `update-totals` (140-145), `print-order`
+   (147-162), `print-summary` (164-177).
+
+There is no GO TO, PERFORM THRU, or fall-through between paragraphs: every
+paragraph is reached only by PERFORM and `STOP RUN` precedes the first paragraph
+boundary. There is no transaction-type dispatch; the EVALUATE classifies order
+state and is not a selectable transaction entry point.
