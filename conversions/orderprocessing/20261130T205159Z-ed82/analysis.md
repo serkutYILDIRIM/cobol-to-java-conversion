@@ -129,3 +129,12 @@ the source, not HTTP errors. No clock, locale, or time zone affects the output.
 ## Verification design
 
 Evidence source for every expectation is source inspection; no COBOL run exists.
+
+| Case | Expected |
+| --- | --- |
+| Embedded batch | Table and summary above; exact report text |
+| Discount boundary | 499.99 no discount; 500.00 discount 50.00 |
+| Discount rounding tie | 500.05 -> 50.005 -> 50.01; tax 36.00; total 486.04 |
+| Tax rounding | taxable 0.07 -> 0.01; taxable 0.06 -> 0.00 |
+| Maximum field values | 999 x 99999.99 -> total 97102790.29 |
+| Precedence | cancelled before quantity; invalid status before quantity; 
