@@ -101,3 +101,8 @@ Source-derived results for the embedded data:
 
 Summary: processed 3, cancelled 1, rejected 1; subtotal 1215.00, discount 54.00,
 tax 92.88, total sales 1253.88.
+
+## English output translations
+
+All source messages and headings are already English. No translation is needed
+and the report text is reproduced verbatim.
