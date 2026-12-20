@@ -125,3 +125,7 @@ and the report text is reproduced verbatim.
 
 Cancellations and rejections are business outcomes inside a 200 response, as in
 the source, not HTTP errors. No clock, locale, or time zone affects the output.
+
+## Verification design
+
+Evidence source for every expectation is source inspection; no COBOL run exists.
