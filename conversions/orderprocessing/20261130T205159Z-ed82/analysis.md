@@ -137,4 +137,5 @@ Evidence source for every expectation is source inspection; no COBOL run exists.
 | Discount rounding tie | 500.05 -> 50.005 -> 50.01; tax 36.00; total 486.04 |
 | Tax rounding | taxable 0.07 -> 0.01; taxable 0.06 -> 0.00 |
 | Maximum field values | 999 x 99999.99 -> total 97102790.29 |
-| Precedence | cancelled before quantity; invalid status before quantity; 
+| Precedence | cancelled before quantity; invalid status before quantity; quantity before price; zero price rejected |
+| Table capacity | More than five orders is refused |
