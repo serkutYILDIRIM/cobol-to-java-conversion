@@ -139,3 +139,4 @@ Evidence source for every expectation is source inspection; no COBOL run exists.
 | Maximum field values | 999 x 99999.99 -> total 97102790.29 |
 | Precedence | cancelled before quantity; invalid status before quantity; quantity before price; zero price rejected |
 | Table capacity | More than five orders is refused |
+| State isolation | Repeated and concurrent runs return identical results |
