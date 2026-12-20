@@ -101,3 +101,43 @@ Source-derived results for the embedded data:
 
 Summary: processed 3, cancelled 1, rejected 1; subtotal 1215.00, discount 54.00,
 tax 92.88, total sales 1253.88.
+
+## English output translations
+
+All source messages and headings are already English. No translation is needed
+and the report text is reproduced verbatim.
+
+## Java API and data-access contracts
+
+| Use case | Method and path | Request / validation | Response / status / errors | DAO contract |
+| --- | --- | --- | --- | --- |
+| Run the embedded order batch | `POST /api/orders/runs` | No body or parameters (D2) | 200 JSON `OrderProcessingRunResponse`; 405/404 for other methods/routes; generic 500 ProblemDetail on unexpected failure | Not applicable (D6) |
+
+`OrderProcessingRunResponse`:
+
+- `orders[]`: `orderId`, `customerName`, `productName` (trimmed as displayed),
+  `quantity`, `unitPrice`, `outcome` (`PROCESSED`, `CANCELLED`, `REJECTED`),
+  `rejectionReason` (null unless rejected), and `subtotal`, `discountAmount`,
+  `taxAmount`, `orderTotal` (null unless processed).
+- `summary`: `processed`, `cancelled`, `rejected`, `totalSubtotal`,
+  `totalDiscount`, `totalTax`, `totalSales`.
+- `report`: the complete console report, one LF after every line (D5).
+
+Cancellations and rejections are business outcomes inside a 200 response, as in
+the source, not HTTP errors. No clock, locale, or time zone affects the output.
+
+## Verification design
+
+Evidence source for every expectation is source inspection; no COBOL run exists.
+
+| Case | Expected |
+| --- | --- |
+| Embedded batch | Table and summary above; exact report text |
+| Discount boundary | 499.99 no discount; 500.00 discount 50.00 |
+| Discount rounding tie | 500.05 -> 50.005 -> 50.01; tax 36.00; total 486.04 |
+| Tax rounding | taxable 0.07 -> 0.01; taxable 0.06 -> 0.00 |
+| Maximum field values | 999 x 99999.99 -> total 97102790.29 |
+| Precedence | cancelled before quantity; invalid status before quantity; quantity before price; zero price rejected |
+| Table capacity | More than five orders is refused |
+| State isolation | Repeated and concurrent runs return identical results |
+| HTTP | 200 JSON contract, 405, 404, generic 500 without internal detail |
