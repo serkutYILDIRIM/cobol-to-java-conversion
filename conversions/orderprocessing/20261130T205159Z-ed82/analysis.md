@@ -106,3 +106,9 @@ tax 92.88, total sales 1253.88.
 
 All source messages and headings are already English. No translation is needed
 and the report text is reproduced verbatim.
+
+## Java API and data-access contracts
+
+| Use case | Method and path | Request / validation | Response / status / errors | DAO contract |
+| --- | --- | --- | --- | --- |
+| Run the embedded order batch | `POST /api/orders/runs` | No body or parameters (D2) | 200 JSON `OrderProcessingRunResponse`; 405/404 for other methods/routes; generic 500 ProblemDetail on unexpected failure | Not applicable (D6) |
