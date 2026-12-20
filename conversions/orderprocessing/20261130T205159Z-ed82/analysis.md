@@ -112,3 +112,16 @@ and the report text is reproduced verbatim.
 | Use case | Method and path | Request / validation | Response / status / errors | DAO contract |
 | --- | --- | --- | --- | --- |
 | Run the embedded order batch | `POST /api/orders/runs` | No body or parameters (D2) | 200 JSON `OrderProcessingRunResponse`; 405/404 for other methods/routes; generic 500 ProblemDetail on unexpected failure | Not applicable (D6) |
+
+`OrderProcessingRunResponse`:
+
+- `orders[]`: `orderId`, `customerName`, `productName` (trimmed as displayed),
+  `quantity`, `unitPrice`, `outcome` (`PROCESSED`, `CANCELLED`, `REJECTED`),
+  `rejectionReason` (null unless rejected), and `subtotal`, `discountAmount`,
+  `taxAmount`, `orderTotal` (null unless processed).
+- `summary`: `processed`, `cancelled`, `rejected`, `totalSubtotal`,
+  `totalDiscount`, `totalTax`, `totalSales`.
+- `report`: the complete console report, one LF after every line (D5).
+
+Cancellations and rejections are business outcomes inside a 200 response, as in
+the source, not HTTP errors. No clock, locale, or time zone affects the output.
