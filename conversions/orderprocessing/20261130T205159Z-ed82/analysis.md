@@ -140,3 +140,4 @@ Evidence source for every expectation is source inspection; no COBOL run exists.
 | Precedence | cancelled before quantity; invalid status before quantity; quantity before price; zero price rejected |
 | Table capacity | More than five orders is refused |
 | State isolation | Repeated and concurrent runs return identical results |
+| HTTP | 200 JSON contract, 405, 404, generic 500 without internal detail |
