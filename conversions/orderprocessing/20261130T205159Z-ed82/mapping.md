@@ -12,4 +12,5 @@ relative to `java/src/main/java/com/example/orderprocessing/`.
 | `prepare-sample-data`, 59-94 | `model.EmbeddedOrders.orders` | Selected | Literal values preserved |
 | Working counters and totals, 32-44 | Local variables of `OrderProcessingService.process` | Selected | New state per call |
 | Loop, 52-55, and `process-order`, 102-127 | Loop in `process`; `isCancelled` check then `rejectionReason` | Selected | EVALUATE order preserved |
-| `calculate-order`, 129-138 | Subtotal, discount, taxable, tax, and total in 
+| `calculate-order`, 129-138 | Subtotal, discount, taxable, tax, and total in `process`; `rounded` | Selected | HALF_UP, D4 |
+| `update-totals`, 140-145 | Accumulation in `process`; `Summary` | Selected | Processed orders only |
