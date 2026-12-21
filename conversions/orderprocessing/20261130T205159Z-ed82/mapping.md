@@ -8,3 +8,5 @@ relative to `java/src/main/java/com/example/orderprocessing/`.
 | --- | --- | --- | --- |
 | `main-program`, 49-57 | `OrderProcessingController.run` -> `OrderProcessingService.run` / `process` | Selected | D1, D2 |
 | Level-78 constants, 16-19 | `EmbeddedOrders.ORDER_COUNT`; rate and threshold constants in `OrderProcessingService` | Selected | Exact literals |
+| `order-table`, 21-30 | `model.CustomerOrder` (fixed widths, PIC ranges, status conditions) | Selected | PIC clauses |
+| `prepare-sample-data`, 59-94 | `model.EmbeddedOrders.orders` | Selected | Literal values preserved |
