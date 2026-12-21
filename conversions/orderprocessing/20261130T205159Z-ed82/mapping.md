@@ -17,3 +17,6 @@ relative to `java/src/main/java/com/example/orderprocessing/`.
 | `print-header`, 96-100 | `mapper.OrderReportFormatter.format` | Selected | Verbatim text |
 | Non-processed DISPLAY lines, 105-122 | `OrderReportFormatter.format` switch | Selected | Verbatim text |
 | `print-order`, 147-162 | `OrderReportFormatter.appendProcessedOrder` | Selected | Includes `Order total:` without a space |
+| `print-summary`, 164-177 | `OrderReportFormatter.format` | Selected | Three-digit counters |
+| `formatted-amount` and `TRIM`, 45, 149-176 | `OrderReportFormatter.amount`; `CustomerOrder.display*Name` | Selected | Spaces-only trim |
+
