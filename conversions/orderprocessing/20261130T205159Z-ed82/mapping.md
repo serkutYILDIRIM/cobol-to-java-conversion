@@ -10,3 +10,6 @@ relative to `java/src/main/java/com/example/orderprocessing/`.
 | Level-78 constants, 16-19 | `EmbeddedOrders.ORDER_COUNT`; rate and threshold constants in `OrderProcessingService` | Selected | Exact literals |
 | `order-table`, 21-30 | `model.CustomerOrder` (fixed widths, PIC ranges, status conditions) | Selected | PIC clauses |
 | `prepare-sample-data`, 59-94 | `model.EmbeddedOrders.orders` | Selected | Literal values preserved |
+| Working counters and totals, 32-44 | Local variables of `OrderProcessingService.process` | Selected | New state per call |
+| Loop, 52-55, and `process-order`, 102-127 | Loop in `process`; `isCancelled` check then `rejectionReason` | Selected | EVALUATE order preserved |
+| `calculate-order`, 129-138 | Subtotal, discount, taxable, tax, and total in 
