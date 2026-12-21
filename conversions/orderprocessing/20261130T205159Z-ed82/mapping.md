@@ -14,3 +14,6 @@ relative to `java/src/main/java/com/example/orderprocessing/`.
 | Loop, 52-55, and `process-order`, 102-127 | Loop in `process`; `isCancelled` check then `rejectionReason` | Selected | EVALUATE order preserved |
 | `calculate-order`, 129-138 | Subtotal, discount, taxable, tax, and total in `process`; `rounded` | Selected | HALF_UP, D4 |
 | `update-totals`, 140-145 | Accumulation in `process`; `Summary` | Selected | Processed orders only |
+| `print-header`, 96-100 | `mapper.OrderReportFormatter.format` | Selected | Verbatim text |
+| Non-processed DISPLAY lines, 105-122 | `OrderReportFormatter.format` switch | Selected | Verbatim text |
+| `print-order`, 147-162 | `OrderReportFormatter.appendProcessedOrder` | Selected | Includes `Order total:` without a space |
