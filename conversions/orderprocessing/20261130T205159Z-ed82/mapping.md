@@ -22,3 +22,7 @@ relative to `java/src/main/java/com/example/orderprocessing/`.
 | `STOP RUN`, 57 | Normal return of the HTTP response | Selected | D5 |
 | HTTP transport (new) | `dto.OrderProcessingRunResponse`, `exception.OrderProcessingExceptionHandler` | Supporting | D2, D5 |
 
+## Excluded functionality
+
+None from OrderProcessing. A DAO is not applicable because the source has no
+
