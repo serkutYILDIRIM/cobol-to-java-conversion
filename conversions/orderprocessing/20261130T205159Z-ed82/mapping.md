@@ -34,4 +34,5 @@ rules, or other supplied programs are included.
 - The report is returned as JSON text with LF after every line rather than
   written to a console with platform line endings (D5).
 - Structured `orders` and `summary` JSON is additional output. Rejection reasons
+  reuse the source wording; `outcome` values are new identifiers.
 
