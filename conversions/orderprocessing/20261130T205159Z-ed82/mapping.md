@@ -38,4 +38,6 @@ rules, or other supplied programs are included.
 - Each request starts from fresh working storage, like a new program invocation.
 - More than five orders are refused by the internal service entry point (D7);
   the source cannot express this case and it is unreachable over HTTP.
-
+- No text was translated: the source output is already English.
+- Rounding and all-space `TRIM` behavior are source-derived under D4, not
+  confirmed by a COBOL run.
