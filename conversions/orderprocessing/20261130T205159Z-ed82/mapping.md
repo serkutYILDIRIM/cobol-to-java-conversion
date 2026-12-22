@@ -28,3 +28,7 @@ None from OrderProcessing. A DAO is not applicable because the source has no
 external data access (D6). No persistence, replacement input data, new pricing
 rules, or other supplied programs are included.
 
+## Intentional differences
+
+- `STOP RUN` returns a response instead of terminating the JVM.
+
