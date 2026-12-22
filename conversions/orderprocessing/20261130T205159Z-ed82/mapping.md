@@ -19,4 +19,4 @@ relative to `java/src/main/java/com/example/orderprocessing/`.
 | `print-order`, 147-162 | `OrderReportFormatter.appendProcessedOrder` | Selected | Includes `Order total:` without a space |
 | `print-summary`, 164-177 | `OrderReportFormatter.format` | Selected | Three-digit counters |
 | `formatted-amount` and `TRIM`, 45, 149-176 | `OrderReportFormatter.amount`; `CustomerOrder.display*Name` | Selected | Spaces-only trim |
-
+| `STOP RUN`, 57 | Normal return of the HTTP response | 
