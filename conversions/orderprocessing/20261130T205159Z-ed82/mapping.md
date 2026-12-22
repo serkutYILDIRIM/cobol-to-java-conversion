@@ -31,4 +31,4 @@ rules, or other supplied programs are included.
 ## Intentional differences
 
 - `STOP RUN` returns a response instead of terminating the JVM.
-
+- The report is returned as JSON text with LF after every line rather than
