@@ -35,4 +35,5 @@ rules, or other supplied programs are included.
   written to a console with platform line endings (D5).
 - Structured `orders` and `summary` JSON is additional output. Rejection reasons
   reuse the source wording; `outcome` values are new identifiers.
-
+- Each request starts from fresh working storage, like a new program invocation.
+- More than five orders are refused by the internal service 
