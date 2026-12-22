@@ -36,4 +36,6 @@ rules, or other supplied programs are included.
 - Structured `orders` and `summary` JSON is additional output. Rejection reasons
   reuse the source wording; `outcome` values are new identifiers.
 - Each request starts from fresh working storage, like a new program invocation.
-- More than five orders are refused by the internal service 
+- More than five orders are refused by the internal service entry point (D7);
+  the source cannot express this case and it is unreachable over HTTP.
+
