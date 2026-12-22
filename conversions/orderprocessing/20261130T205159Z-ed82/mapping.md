@@ -32,3 +32,6 @@ rules, or other supplied programs are included.
 
 - `STOP RUN` returns a response instead of terminating the JVM.
 - The report is returned as JSON text with LF after every line rather than
+  written to a console with platform line endings (D5).
+- Structured `orders` and `summary` JSON is additional output. Rejection reasons
+
