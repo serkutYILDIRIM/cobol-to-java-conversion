@@ -444,3 +444,24 @@
                END-PERFORM
            END-PERFORM.
 
+       4200-PRINT-ACCOUNT-LINE.
+           MOVE WS-RX TO AL-RANK
+           MOVE AC-NUMBER(WS-AX) TO AL-NUMBER
+           MOVE AC-HOLDER(WS-AX) TO AL-HOLDER
+           IF AC-SAVINGS(WS-AX)
+               MOVE 'SAVINGS' TO AL-TYPE
+           ELSE
+               MOVE 'CHECKING' TO AL-TYPE
+           END-IF
+           EVALUATE TRUE
+               WHEN AC-ACTIVE(WS-AX)
+                   MOVE 'ACTIVE' TO AL-STATUS
+               WHEN AC-FROZEN(WS-AX)
+                   MOVE 'FROZEN' TO AL-STATUS
+               WHEN OTHER
+                   MOVE 'CLOSED' TO AL-STATUS
+           END-EVALUATE
+           MOVE AC-TXN-COUNT(WS-AX) TO AL-COUNT
+           MOVE AC-BALANCE(WS-AX) TO AL-BALANCE
+           DISPLAY WS-ACC-LINE
+           ADD AC-BALANCE(WS-AX) TO WS-CLOSING-TOTAL.
