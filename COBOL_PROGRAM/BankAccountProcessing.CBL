@@ -315,3 +315,18 @@
                END-IF
            END-IF.
 
+      * FROZEN ACCOUNTS MAY RECEIVE MONEY; CLOSED ACCOUNTS MAY NOT     *
+       2300-VALIDATE-TARGET.
+           MOVE TX-TO(WS-TX) TO WS-SEARCH-NUMBER
+           PERFORM 2400-FIND-ACCOUNT
+           MOVE WS-FOUND-IX TO WS-TO-IX
+           IF WS-TO-IX = ZERO
+               MOVE 'TARGET ACCOUNT NOT FOUND' TO WS-REASON
+               SET TXN-INVALID TO TRUE
+           ELSE
+               IF AC-CLOSED(WS-TO-IX)
+                   MOVE 'TARGET ACCOUNT CLOSED' TO WS-REASON
+                   SET TXN-INVALID TO TRUE
+               END-IF
+           END-IF.
+
