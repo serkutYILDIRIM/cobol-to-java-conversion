@@ -47,3 +47,59 @@
                10  AC-OVERDRAFT        PIC 9(05)V99.
                10  AC-WITHDRAWN        PIC 9(09)V99.
                10  AC-TXN-COUNT        PIC 9(03).
+
+      * TRANSACTION TABLE                                              *
+       01  WS-TRANSACTION-TABLE.
+           05  WS-TRANSACTION OCCURS 16 TIMES.
+               10  TX-TYPE             PIC X(01).
+                   88  TX-DEPOSIT      VALUE 'D'.
+                   88  TX-WITHDRAWAL   VALUE 'W'.
+                   88  TX-TRANSFER     VALUE 'T'.
+                   88  TX-KNOWN-TYPE   VALUES 'D' 'W' 'T'.
+               10  TX-FROM             PIC 9(06).
+               10  TX-TO               PIC 9(06).
+               10  TX-AMOUNT           PIC 9(07)V99.
+
+      * INDEXES, SWITCHES AND WORK FIELDS                              *
+       01  WS-SUBSCRIPTS.
+           05  WS-AX                   PIC 9(02) VALUE ZERO.
+           05  WS-TX                   PIC 9(02) VALUE ZERO.
+           05  WS-FROM-IX              PIC 9(02) VALUE ZERO.
+           05  WS-TO-IX                PIC 9(02) VALUE ZERO.
+           05  WS-FOUND-IX             PIC 9(02) VALUE ZERO.
+           05  WS-RX                   PIC 9(02) VALUE ZERO.
+           05  WS-RY                   PIC 9(02) VALUE ZERO.
+           05  WS-RY-NEXT              PIC 9(02) VALUE ZERO.
+           05  WS-LAST-PASS            PIC 9(02) VALUE ZERO.
+
+       01  WS-RANK-TABLE.
+           05  WS-RANK OCCURS 8 TIMES  PIC 9(02).
+
+       01  WS-SWITCHES.
+           05  WS-VALID-SW             PIC X(01) VALUE 'Y'.
+               88  TXN-VALID           VALUE 'Y'.
+               88  TXN-INVALID         VALUE 'N'.
+
+       01  WS-WORK-FIELDS.
+           05  WS-SEARCH-NUMBER        PIC 9(06) VALUE ZERO.
+           05  WS-REASON               PIC X(30) VALUE SPACES.
+           05  WS-DEBIT-AMOUNT         PIC 9(09)V99 VALUE ZERO.
+           05  WS-AVAILABLE            PIC S9(09)V99 VALUE ZERO.
+           05  WS-NEW-WITHDRAWN        PIC 9(09)V99 VALUE ZERO.
+           05  WS-INTEREST             PIC 9(07)V99 VALUE ZERO.
+           05  WS-RATE                 PIC V9(04) VALUE ZERO.
+           05  WS-SWAP                 PIC 9(02) VALUE ZERO.
+
+      * CONTROL TOTALS                                                 *
+       01  WS-TOTALS.
+           05  WS-POSTED-COUNT         PIC 9(03) VALUE ZERO.
+           05  WS-REJECTED-COUNT       PIC 9(03) VALUE ZERO.
+           05  WS-OPENING-TOTAL        PIC S9(11)V99 VALUE ZERO.
+           05  WS-CLOSING-TOTAL        PIC S9(11)V99 VALUE ZERO.
+           05  WS-EXPECTED-TOTAL       PIC S9(11)V99 VALUE ZERO.
+           05  WS-DEPOSIT-TOTAL        PIC 9(11)V99 VALUE ZERO.
+           05  WS-WITHDRAWAL-TOTAL     PIC 9(11)V99 VALUE ZERO.
+           05  WS-TRANSFER-TOTAL       PIC 9(11)V99 VALUE ZERO.
+           05  WS-INTEREST-TOTAL       PIC 9(09)V99 VALUE ZERO.
+           05  WS-FEE-TOTAL            PIC 9(09)V99 VALUE ZERO.
+
