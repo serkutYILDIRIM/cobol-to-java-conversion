@@ -236,3 +236,82 @@
            MOVE 'T100001100003000075025' TO WS-TRANSACTION(16).
 
       *================================================================*
+       2000-PROCESS-TRANSACTIONS.
+           DISPLAY WS-DOUBLE-LINE
+           DISPLAY 'DAILY BANK ACCOUNT TRANSACTION REPORT'
+           DISPLAY WS-DOUBLE-LINE
+           DISPLAY WS-TXN-HEADING
+           DISPLAY WS-SEPARATOR
+           PERFORM VARYING WS-TX FROM 1 BY 1
+               UNTIL WS-TX > WS-MAX-TRANSACTIONS
+               PERFORM 2100-VALIDATE-TRANSACTION
+               IF TXN-VALID
+                   PERFORM 2500-POST-TRANSACTION
+               ELSE
+                   ADD 1 TO WS-REJECTED-COUNT
+               END-IF
+               PERFORM 2900-PRINT-TRANSACTION
+           END-PERFORM
+           DISPLAY WS-SEPARATOR.
+
+      * THE FIRST FAILING RULE DETERMINES THE REJECTION REASON         *
+       2100-VALIDATE-TRANSACTION.
+           SET TXN-VALID TO TRUE
+           MOVE 'POSTED' TO WS-REASON
+           MOVE ZERO TO WS-FROM-IX
+           MOVE ZERO TO WS-TO-IX
+           EVALUATE TRUE
+               WHEN NOT TX-KNOWN-TYPE(WS-TX)
+                   MOVE 'UNKNOWN TRANSACTION TYPE' TO WS-REASON
+                   SET TXN-INVALID TO TRUE
+               WHEN TX-AMOUNT(WS-TX) = ZERO
+                   MOVE 'AMOUNT MUST BE POSITIVE' TO WS-REASON
+                   SET TXN-INVALID TO TRUE
+               WHEN TX-TRANSFER(WS-TX)
+                AND TX-FROM(WS-TX) = TX-TO(WS-TX)
+                   MOVE 'SAME ACCOUNT TRANSFER' TO WS-REASON
+                   SET TXN-INVALID TO TRUE
+           END-EVALUATE
+           IF TXN-VALID AND NOT TX-DEPOSIT(WS-TX)
+               PERFORM 2200-VALIDATE-SOURCE
+           END-IF
+           IF TXN-VALID AND NOT TX-WITHDRAWAL(WS-TX)
+               PERFORM 2300-VALIDATE-TARGET
+           END-IF.
+
+       2200-VALIDATE-SOURCE.
+           MOVE TX-FROM(WS-TX) TO WS-SEARCH-NUMBER
+           PERFORM 2400-FIND-ACCOUNT
+           MOVE WS-FOUND-IX TO WS-FROM-IX
+           IF WS-FROM-IX = ZERO
+               MOVE 'SOURCE ACCOUNT NOT FOUND' TO WS-REASON
+               SET TXN-INVALID TO TRUE
+           ELSE
+               IF NOT AC-ACTIVE(WS-FROM-IX)
+                   MOVE 'SOURCE ACCOUNT NOT ACTIVE' TO WS-REASON
+                   SET TXN-INVALID TO TRUE
+               ELSE
+                   PERFORM 2250-CHECK-FUNDS
+               END-IF
+           END-IF.
+
+      * THE DAILY LIMIT EXCLUDES FEES; AVAILABLE FUNDS MUST COVER THEM *
+       2250-CHECK-FUNDS.
+           MOVE TX-AMOUNT(WS-TX) TO WS-DEBIT-AMOUNT
+           IF TX-TRANSFER(WS-TX)
+               ADD WS-TRANSFER-FEE TO WS-DEBIT-AMOUNT
+           END-IF
+           COMPUTE WS-AVAILABLE =
+               AC-BALANCE(WS-FROM-IX) + AC-OVERDRAFT(WS-FROM-IX)
+           COMPUTE WS-NEW-WITHDRAWN =
+               AC-WITHDRAWN(WS-FROM-IX) + TX-AMOUNT(WS-TX)
+           IF WS-NEW-WITHDRAWN > WS-DAILY-LIMIT
+               MOVE 'DAILY LIMIT EXCEEDED' TO WS-REASON
+               SET TXN-INVALID TO TRUE
+           ELSE
+               IF WS-DEBIT-AMOUNT > WS-AVAILABLE
+                   MOVE 'INSUFFICIENT FUNDS' TO WS-REASON
+                   SET TXN-INVALID TO TRUE
+               END-IF
+           END-IF.
+
