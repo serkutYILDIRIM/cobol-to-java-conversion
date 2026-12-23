@@ -423,3 +423,24 @@
            END-PERFORM
            DISPLAY WS-SEPARATOR.
 
+      * BUBBLE SORT OF SUBSCRIPTS, DESCENDING BY BALANCE               *
+       4100-RANK-ACCOUNTS.
+           PERFORM VARYING WS-RX FROM 1 BY 1
+               UNTIL WS-RX > WS-MAX-ACCOUNTS
+               MOVE WS-RX TO WS-RANK(WS-RX)
+           END-PERFORM
+           PERFORM VARYING WS-RX FROM 1 BY 1
+               UNTIL WS-RX >= WS-MAX-ACCOUNTS
+               COMPUTE WS-LAST-PASS = WS-MAX-ACCOUNTS - WS-RX
+               PERFORM VARYING WS-RY FROM 1 BY 1
+                   UNTIL WS-RY > WS-LAST-PASS
+                   COMPUTE WS-RY-NEXT = WS-RY + 1
+                   MOVE WS-RANK(WS-RY) TO WS-AX
+                   MOVE WS-RANK(WS-RY-NEXT) TO WS-SWAP
+                   IF AC-BALANCE(WS-AX) < AC-BALANCE(WS-SWAP)
+                       MOVE WS-SWAP TO WS-RANK(WS-RY)
+                       MOVE WS-AX TO WS-RANK(WS-RY-NEXT)
+                   END-IF
+               END-PERFORM
+           END-PERFORM.
+
