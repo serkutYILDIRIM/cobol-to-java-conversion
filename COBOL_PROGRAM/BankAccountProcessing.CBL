@@ -330,3 +330,96 @@
                END-IF
            END-IF.
 
+       2400-FIND-ACCOUNT.
+           MOVE ZERO TO WS-FOUND-IX
+           PERFORM VARYING WS-AX FROM 1 BY 1
+               UNTIL WS-AX > WS-MAX-ACCOUNTS OR WS-FOUND-IX > ZERO
+               IF AC-NUMBER(WS-AX) = WS-SEARCH-NUMBER
+                   MOVE WS-AX TO WS-FOUND-IX
+               END-IF
+           END-PERFORM.
+
+       2500-POST-TRANSACTION.
+           ADD 1 TO WS-POSTED-COUNT
+           IF WS-FROM-IX > ZERO
+               SUBTRACT WS-DEBIT-AMOUNT FROM AC-BALANCE(WS-FROM-IX)
+               MOVE WS-NEW-WITHDRAWN TO AC-WITHDRAWN(WS-FROM-IX)
+               ADD 1 TO AC-TXN-COUNT(WS-FROM-IX)
+           END-IF
+           IF WS-TO-IX > ZERO
+               ADD TX-AMOUNT(WS-TX) TO AC-BALANCE(WS-TO-IX)
+               ADD 1 TO AC-TXN-COUNT(WS-TO-IX)
+           END-IF
+           EVALUATE TRUE
+               WHEN TX-DEPOSIT(WS-TX)
+                   ADD TX-AMOUNT(WS-TX) TO WS-DEPOSIT-TOTAL
+               WHEN TX-WITHDRAWAL(WS-TX)
+                   ADD TX-AMOUNT(WS-TX) TO WS-WITHDRAWAL-TOTAL
+               WHEN TX-TRANSFER(WS-TX)
+                   ADD TX-AMOUNT(WS-TX) TO WS-TRANSFER-TOTAL
+                   ADD WS-TRANSFER-FEE TO WS-FEE-TOTAL
+           END-EVALUATE.
+
+       2900-PRINT-TRANSACTION.
+           MOVE WS-TX TO TL-NUMBER
+           EVALUATE TRUE
+               WHEN TX-DEPOSIT(WS-TX)
+                   MOVE 'DEPOSIT' TO TL-TYPE
+               WHEN TX-WITHDRAWAL(WS-TX)
+                   MOVE 'WITHDRAWAL' TO TL-TYPE
+               WHEN TX-TRANSFER(WS-TX)
+                   MOVE 'TRANSFER' TO TL-TYPE
+               WHEN OTHER
+                   MOVE 'UNKNOWN' TO TL-TYPE
+           END-EVALUATE
+           MOVE TX-FROM(WS-TX) TO TL-FROM
+           MOVE TX-TO(WS-TX) TO TL-TO
+           MOVE TX-AMOUNT(WS-TX) TO TL-AMOUNT
+           MOVE WS-REASON TO TL-RESULT
+           DISPLAY WS-TXN-LINE.
+
+      *================================================================*
+       3000-MONTH-END-PROCESSING.
+           PERFORM VARYING WS-AX FROM 1 BY 1
+               UNTIL WS-AX > WS-MAX-ACCOUNTS
+               IF AC-ACTIVE(WS-AX)
+                   IF AC-SAVINGS(WS-AX)
+                       PERFORM 3100-APPLY-INTEREST
+                   ELSE
+                       PERFORM 3200-APPLY-SERVICE-FEE
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       3100-APPLY-INTEREST.
+           IF AC-BALANCE(WS-AX) >= WS-HIGH-RATE-LIMIT
+               MOVE WS-SAVINGS-RATE-HIGH TO WS-RATE
+           ELSE
+               MOVE WS-SAVINGS-RATE-LOW TO WS-RATE
+           END-IF
+           COMPUTE WS-INTEREST ROUNDED =
+               AC-BALANCE(WS-AX) * WS-RATE / 12
+           ADD WS-INTEREST TO AC-BALANCE(WS-AX)
+           ADD WS-INTEREST TO WS-INTEREST-TOTAL.
+
+       3200-APPLY-SERVICE-FEE.
+           IF AC-BALANCE(WS-AX) < WS-MIN-CHECKING-BAL
+               SUBTRACT WS-SERVICE-FEE FROM AC-BALANCE(WS-AX)
+               ADD WS-SERVICE-FEE TO WS-FEE-TOTAL
+           END-IF.
+
+      *================================================================*
+       4000-PRINT-ACCOUNTS.
+           PERFORM 4100-RANK-ACCOUNTS
+           DISPLAY SPACE
+           DISPLAY 'ACCOUNTS RANKED BY CLOSING BALANCE'
+           DISPLAY WS-SEPARATOR
+           DISPLAY WS-ACC-HEADING
+           DISPLAY WS-SEPARATOR
+           PERFORM VARYING WS-RX FROM 1 BY 1
+               UNTIL WS-RX > WS-MAX-ACCOUNTS
+               MOVE WS-RANK(WS-RX) TO WS-AX
+               PERFORM 4200-PRINT-ACCOUNT-LINE
+           END-PERFORM
+           DISPLAY WS-SEPARATOR.
+
