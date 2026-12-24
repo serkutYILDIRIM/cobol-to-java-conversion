@@ -14,3 +14,5 @@ Full program. References below are line numbers in [BankAccountProcessing.CBL](.
 | 63-105 | Initially zero work fields and control totals, validity switch and reason. Java confines state to each run and branches on the first rejection reason. Totals use two decimals and counts are integral. |
 | 108-173 | Fixed-width `DISPLAY` groups, space padding, zero-suppressed numbers, grouped amounts, floating minus, and zero-filled summary counts. Preserve line order and field widths; use LF line endings and UTF-8 in HTTP. |
 
+- `0000` invokes initialization, posting, month end, account ranking/reporting, and reconciliation in order, then stops. `1000/1100/1200` initialize working tables, load fixture values, and sum opening balances. Main and initialization start at lines 175-241. No `PERFORM THRU`, `GO TO`, or implicit continuation past `STOP RUN`.
+- `2000/2100/2200/2250/2300/2400` iterate in fixture order and select the first failure: unknown type, zero amount, 
