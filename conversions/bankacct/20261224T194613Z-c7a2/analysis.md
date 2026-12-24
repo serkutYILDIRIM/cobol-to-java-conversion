@@ -4,3 +4,13 @@
 
 Full program. References below are line numbers in [BankAccountProcessing.CBL](../../../COBOL_PROGRAM/BankAccountProcessing.CBL). The source is fixed-format COBOL with an illustrative `cobc -x -fixed` command (1-15). The Environment Division has no file control; the Data Division is entirely working storage (17-173). All input is embedded in the procedure, output is English `DISPLAY` text, and execution has no date, file, database, copybook, external call, SQL, or CICS dependency. The report uses ASCII characters; no source or fixture encoding is required at runtime.
 
+## Data and control flow
+
+| Source | Semantics and Java representation |
+| --- | --- |
+| 22-31 | Eight accounts, sixteen transactions; exact decimal rates, thresholds, and fees. |
+| 34-48 | `OCCURS 8`: six-digit account ID, 20-character holder, checking/savings (`C/S`), active/frozen/closed (`A/F/X`), signed nine-digit balance with two decimals, unsigned overdraft and daily withdrawals with two decimals, three-digit transaction count. Model codes as enums, money as `BigDecimal`, identifiers and counts as integers. |
+| 51-60 | `OCCURS 16`: one-character discriminator, two six-digit IDs, unsigned seven-digit amount with two implied decimals. Decode embedded literals positionally; retain unknown types and unused zero IDs. |
+| 63-105 | Initially zero work fields and control totals, validity switch and reason. Java confines state to each run and branches on the first rejection reason. Totals use two decimals and counts are integral. |
+| 108-173 | Fixed-width `DISPLAY` groups, space padding, zero-suppressed numbers, grouped amounts, floating minus, and zero-filled summary counts. Preserve line order and field widths; use LF line endings and UTF-8 in HTTP. |
+
