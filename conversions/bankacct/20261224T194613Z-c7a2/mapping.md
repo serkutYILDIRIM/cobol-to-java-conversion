@@ -13,4 +13,6 @@
 
 None from the original program.
 
+## Intentional differences
 
+The report is served over HTTP with UTF-8 and LF line endings. An imbalance
