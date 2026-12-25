@@ -6,4 +6,5 @@
 | `1100`, `1200`, working-storage tables and level-88s | `SampleBatch` and `BankBatch` model records and codes | Supporting | Embedded fixture values and record layouts |
 | `2100`-`2500` | `BankAccountService` validates and posts each transaction | Selected | First failing reason wins |
 | `3100`, `3200`, `4100` | `BankAccountService` applies month end and stable sorting | Selected | Exact monetary operations |
-| `2900`, `4200`, `5000` report output | `BankReportFormatter` renders transaction rows, ranked accounts, and summary | Selected | 
+| `2900`, `4200`, `5000` report output | `BankReportFormatter` renders transaction rows, ranked accounts, and summary | Selected | Fixed-width `DISPLAY` groups |
+| `DISPLAY`, `STOP RUN`, `RETURN-CODE` | `BankAccountController` returns the report; `ReconciliationAdvice` translates imbalance | Supporting | HTTP adaptation, no DAO |
