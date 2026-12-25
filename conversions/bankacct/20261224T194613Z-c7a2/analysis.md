@@ -21,3 +21,9 @@ Full program. References below are line numbers in [BankAccountProcessing.CBL](.
 - `4000/4100/4200` produce a stable descending balance order (strict-less-than swaps retain ties), display all accounts, and accumulate closing balances. `5000` compares closing to opening plus deposits minus withdrawals plus interest minus all fees. Transfer principal is internal and omitted from that equation. An imbalance explicitly sets `RETURN-CODE` to 1 (408-508).
 
 Fixed-width numeric overflow in COBOL storage is not emulated as a general-purpose rules engine: the embedded data keeps intermediate and edited numeric magnitudes within their fields. There is no public path to supply larger or differently encoded records. All displayed source text is already English.
+
+## Java API and verification design
+
+`GET /api/bank-accounts/report` accepts no input and recomputes the built-in batch on every request. The response DTO is the fixed-width report itself (`200`, `text/plain; charset=UTF-8`). Transaction rejections are expected report rows, not HTTP errors. An imbalance maps `RETURN-CODE = 1` to a logged `500 application/problem+json` response including the generated report. There is no DAO or persistence. The HTTP envelope and consistent LF line endings are intentional adaptations.
+
+
