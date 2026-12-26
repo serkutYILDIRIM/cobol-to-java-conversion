@@ -2,3 +2,11 @@
 
 Status: full conversion implemented and Java-verified
 
+## Identity
+
+- Session ID: 20261224T194613Z-c7a2
+- Source path: `COBOL_PROGRAM/BankAccountProcessing.CBL`
+- PROGRAM-ID: `BANKACCT`
+- Source SHA-256: `8374A1324147EEA96B4E034F77DDAC5EAAB480767E6FD1ACB51ACB252796BC85`
+- Dependency paths and hashes: None; all input records are embedded in the entry program.
+- Compiler/dialect and encoding: The source header gives a `cobc -x -fixed` compile example; actual compiler/dialect and encoding are unverified.
