@@ -26,3 +26,10 @@ Status: full conversion implemented and Java-verified
 | SCOPE | Which behavior should be converted? | Full program. | Resolved. |
 | HTTP | The COBOL program has no external inputs (source lines 1-15, 187-241). | Recompute the embedded batch without request data and return the report as plain text. | Resolved; no business change. |
 
+## Progress
+
+- Analysis: Complete; see [analysis.md](analysis.md).
+- Contract definition: Complete.
+- Implementation: Complete; see the [Java project](java/README.md).
+- Verification: Passed on Java; see [verification.md](verification.md).
+- Remaining limitations: COBOL execution equivalence is unverified.
