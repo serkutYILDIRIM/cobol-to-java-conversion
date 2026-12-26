@@ -19,3 +19,10 @@ Status: full conversion implemented and Java-verified
 - Required supporting behavior: Embedded fixtures, ordered transaction validation and posting, month end, stable ranking, fixed-width reporting, and reconciliation.
 - Explicit exclusions: None from the COBOL program. No new input channels or persistence.
 
+## Decisions and open questions
+
+| ID | Source evidence / question | User answer or established requirement | Status / effect |
+| --- | --- | --- | --- |
+| SCOPE | Which behavior should be converted? | Full program. | Resolved. |
+| HTTP | The COBOL program has no external inputs (source lines 1-15, 187-241). | Recompute the embedded batch without request data and return the report as plain text. | Resolved; no business change. |
+
