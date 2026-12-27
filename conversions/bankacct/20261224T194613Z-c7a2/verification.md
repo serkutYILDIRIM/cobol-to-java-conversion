@@ -27,3 +27,12 @@ Status: Java-tested and source-reviewed; COBOL execution equivalence unverified.
 - Compared outputs: Java results checked against source-derived expectations, not observed COBOL output.
 - Allowed differences: UTF-8 HTTP response with LF line endings; HTTP 500 instead of COBOL exit code 1 on reconciliation failure.
 - Equivalence conclusion: Direct comparison, including byte-for-byte COBOL report output, remains unverified.
+
+## Delivery checks
+
+- [x] Full behavior implemented; no external data dependencies or excluded paragraphs.
+- [x] Controller and service are separate; no DAO is needed.
+- [x] Monetary, fixed-width, transaction rejection, and per-request state behavior are tested.
+- [x] The standalone Java project passes Maven Wrapper verification.
+- [x] All new content is English and the original COBOL remains unchanged.
+- [x] Verification evidence and limitations are recorded.
