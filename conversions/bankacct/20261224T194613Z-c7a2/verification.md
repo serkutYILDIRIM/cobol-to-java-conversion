@@ -19,3 +19,11 @@ Status: Java-tested and source-reviewed; COBOL execution equivalence unverified.
 | Repeat HTTP request | Source reinitializes tables at startup; repeated invocations should return identical output | Both report bodies matched | Pass |
 | Rejected transfer and debit boundaries | Source requires validation before posting and allows equality to the funds and principal-only daily limits | Closed target rejected without mutation; exact-limit transfer posted; the next debit was rejected | Pass |
 | Month end and ranking | Source-derived: inclusive savings threshold, half-up cent rounding, checking fee below 500, and stable ties | Thresholds, rounding, service fee, and rank order matched | Pass |
+
+## COBOL comparison
+
+- Runtime/compiler/dialect: The source specifies fixed-format GnuCOBOL; `cobc` was not available in the environment.
+- Input fixtures and invocation: Built-in accounts and transactions are present; COBOL was not executed.
+- Compared outputs: Java results checked against source-derived expectations, not observed COBOL output.
+- Allowed differences: UTF-8 HTTP response with LF line endings; HTTP 500 instead of COBOL exit code 1 on reconciliation failure.
+- Equivalence conclusion: Direct comparison, including byte-for-byte COBOL report output, remains unverified.
