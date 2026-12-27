@@ -11,3 +11,11 @@ Status: Java-tested and source-reviewed; COBOL execution equivalence unverified.
 - Packaged JAR smoke check: launched with `java -jar` on an ephemeral loopback port; the report endpoint returned HTTP 200, closing 49,847.89, and `RECONCILIATION: BALANCED`.
 - Source SHA-256 matched the session baseline. `git add --dry-run` included the project and wrapper but not the generated build output.
 
+## Cases
+
+| Scenario | Expected result and evidence source | Actual result | Status |
+| --- | --- | --- | --- |
+| Embedded batch via HTTP | Source-derived: exact rejection order, ranked balances and report widths; 7 posted, 9 rejected; closing 49,847.89 | Matched | Pass |
+| Repeat HTTP request | Source reinitializes tables at startup; repeated invocations should return identical output | Both report bodies matched | Pass |
+| Rejected transfer and debit boundaries | Source requires validation before posting and allows equality to the funds and principal-only daily limits | Closed target rejected without mutation; exact-limit transfer posted; the next debit was rejected | Pass |
+| Month end and ranking | Source-derived: inclusive savings threshold, half-up cent rounding, checking fee below 500, and stable ties | Thresholds, rounding, service fee, and rank order matched | Pass |
