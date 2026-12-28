@@ -18,3 +18,9 @@ From this directory, with a full JDK 21 installed:
 On macOS/Linux use `sh mvnw verify` and `sh mvnw spring-boot:run`. Maven Wrapper
 downloads pinned Maven 3.9.11 and dependencies on first use. Set `JAVA_HOME` if
 Java cannot be found on `PATH`. Stop the server with Ctrl+C.
+
+To run the executable JAR after verification (Windows):
+
+```powershell
+java -jar .\target\bank-account-processing-0.0.1-SNAPSHOT.jar
+```
