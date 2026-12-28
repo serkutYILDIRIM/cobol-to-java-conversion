@@ -38,3 +38,5 @@ with `application/problem+json` and the failed report in the `report` property.
 For the supplied batch, the result is 7 posted, 9 rejected, and a reconciled
 closing balance of 49,847.89. Requests never persist changes or affect later runs.
 Port 8080 can be overridden with `--server.port=<port>` or `SERVER_PORT`.
+
+See [verification](../verification.md) for tests and COBOL comparison limits.
