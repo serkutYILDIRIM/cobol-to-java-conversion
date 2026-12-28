@@ -40,3 +40,11 @@ closing balance of 49,847.89. Requests never persist changes or affect later run
 Port 8080 can be overridden with `--server.port=<port>` or `SERVER_PORT`.
 
 See [verification](../verification.md) for tests and COBOL comparison limits.
+
+## Publish to Git
+
+Commit the whole `conversions/bankacct/20261224T194613Z-c7a2/` directory: the
+four session documents and this Java project, including `src/` (source,
+configuration, and tests), `pom.xml`, `README.md`, `.gitignore`, both wrapper
+scripts, and `.mvn/wrapper/`. Do not commit `target/`, built JARs, test reports,
+or IDE files. The original COBOL is already tracked and was not changed.
