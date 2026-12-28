@@ -10,3 +10,7 @@ database, input files, external services, or runtime COBOL installation.
 
 From this directory, with a full JDK 21 installed:
 
+```powershell
+.\mvnw.cmd verify
+.\mvnw.cmd spring-boot:run
+```
