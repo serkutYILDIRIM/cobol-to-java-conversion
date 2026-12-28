@@ -30,3 +30,11 @@ java -jar .\target\bank-account-processing-0.0.1-SNAPSHOT.jar
 ```powershell
 curl.exe -fsS http://localhost:8080/api/bank-accounts/report
 ```
+
+`GET /api/bank-accounts/report` uses no request parameters or body. It returns
+the report as UTF-8 `text/plain` with LF line endings and HTTP 200, including
+ordinary transaction rejections. A reconciliation failure returns HTTP 500
+with `application/problem+json` and the failed report in the `report` property.
+For the supplied batch, the result is 7 posted, 9 rejected, and a reconciled
+closing balance of 49,847.89. Requests never persist changes or affect later runs.
+Port 8080 can be overridden with `--server.port=<port>` or `SERVER_PORT`.
