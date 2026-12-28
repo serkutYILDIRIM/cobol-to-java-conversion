@@ -47,4 +47,6 @@ Commit the whole `conversions/bankacct/20261224T194613Z-c7a2/` directory: the
 four session documents and this Java project, including `src/` (source,
 configuration, and tests), `pom.xml`, `README.md`, `.gitignore`, both wrapper
 scripts, and `.mvn/wrapper/`. Do not commit `target/`, built JARs, test reports,
-or IDE files. The original COBOL is already tracked and was not changed.
+or IDE files. The original COBOL is already tracked and was not changed. A
+deployment can build the JAR from the committed source; publish the JAR as a
+build artifact rather than adding it to Git.
