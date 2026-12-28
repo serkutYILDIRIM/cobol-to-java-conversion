@@ -5,3 +5,8 @@ Each run starts with the original eight accounts and sixteen transactions. It
 validates and posts deposits, withdrawals, and transfers, applies month-end
 interest and fees, ranks accounts, and reconciles closing totals. It needs no
 database, input files, external services, or runtime COBOL installation.
+
+## Build and run
+
+From this directory, with a full JDK 21 installed:
+
