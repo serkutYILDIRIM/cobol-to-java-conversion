@@ -50,3 +50,8 @@ scripts, and `.mvn/wrapper/`. Do not commit `target/`, built JARs, test reports,
 or IDE files. The original COBOL is already tracked and was not changed. A
 deployment can build the JAR from the committed source; publish the JAR as a
 build artifact rather than adding it to Git.
+
+## Wrapper provenance
+
+The wrapper scripts are Apache Maven Wrapper 3.3.4 (only-script distribution).
+Their license and notice files are retained under `.mvn/wrapper/`.
