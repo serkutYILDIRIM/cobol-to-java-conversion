@@ -1,0 +1,7 @@
+# BANKACCT: Bank Account Processing
+
+Java 21 / Spring Boot 4.1.1 conversion of the full COBOL `BANKACCT` sample batch.
+Each run starts with the original eight accounts and sixteen transactions. It
+validates and posts deposits, withdrawals, and transfers, applies month-end
+interest and fees, ranks accounts, and reconciles closing totals. It needs no
+database, input files, external services, or runtime COBOL installation.
