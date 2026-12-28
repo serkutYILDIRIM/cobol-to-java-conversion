@@ -14,3 +14,7 @@ From this directory, with a full JDK 21 installed:
 .\mvnw.cmd verify
 .\mvnw.cmd spring-boot:run
 ```
+
+On macOS/Linux use `sh mvnw verify` and `sh mvnw spring-boot:run`. Maven Wrapper
+downloads pinned Maven 3.9.11 and dependencies on first use. Set `JAVA_HOME` if
+Java cannot be found on `PATH`. Stop the server with Ctrl+C.
