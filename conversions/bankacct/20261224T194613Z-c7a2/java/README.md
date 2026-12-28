@@ -24,3 +24,9 @@ To run the executable JAR after verification (Windows):
 ```powershell
 java -jar .\target\bank-account-processing-0.0.1-SNAPSHOT.jar
 ```
+
+## Report endpoint
+
+```powershell
+curl.exe -fsS http://localhost:8080/api/bank-accounts/report
+```
