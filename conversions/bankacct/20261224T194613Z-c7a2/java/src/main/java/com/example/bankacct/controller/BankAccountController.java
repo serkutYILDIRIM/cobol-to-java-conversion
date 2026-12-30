@@ -14,6 +14,7 @@ public class BankAccountController {
         this.formatter = formatter;
     }
 
+    @GetMapping(value = "/api/bank-accounts/report", produces = MediaType.TEXT_PLAIN_VALUE + ";charset=UTF-8")
     public String report() {
         var result = service.runSampleBatch();
         String report = formatter.format(result);
