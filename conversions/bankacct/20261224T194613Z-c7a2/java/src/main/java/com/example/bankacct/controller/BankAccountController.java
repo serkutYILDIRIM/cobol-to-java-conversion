@@ -13,4 +13,13 @@ public class BankAccountController {
         this.service = service;
         this.formatter = formatter;
     }
+
+    public String report() {
+        var result = service.runSampleBatch();
+        String report = formatter.format(result);
+        if (!result.totals().balanced()) {
+            throw new ReconciliationException(report);
+        }
+        return report;
+    }
 }
