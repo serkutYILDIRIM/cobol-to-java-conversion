@@ -11,6 +11,8 @@ public class ReconciliationAdvice {
 
     @ExceptionHandler(ReconciliationException.class)
     public ResponseEntity<ProblemDetail> handleImbalance(ReconciliationException exception) {
-
+        LOGGER.error("BANKACCT reconciliation failed: {}", exception.getMessage());
+        var problem = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
+        problem.setTitle("Reconciliation failed");
     }
 }
