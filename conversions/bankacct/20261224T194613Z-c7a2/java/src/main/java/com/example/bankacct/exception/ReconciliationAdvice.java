@@ -14,5 +14,7 @@ public class ReconciliationAdvice {
         LOGGER.error("BANKACCT reconciliation failed: {}", exception.getMessage());
         var problem = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage());
         problem.setTitle("Reconciliation failed");
+        problem.setProperty("report", exception.report());
+        return ResponseEntity.internalServerError().contentType(MediaType.APPLICATION_PROBLEM_JSON).body(problem);
     }
 }
