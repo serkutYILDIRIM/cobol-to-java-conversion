@@ -1,6 +1,11 @@
 package com.example.bankacct.mapper;
 
+import com.example.bankacct.model.BankBatch.Result;
 import org.springframework.stereotype.Component;
+
+import java.math.BigDecimal;
+import java.util.Formatter;
+import java.util.Locale;
 
 @Component
 public class BankReportFormatter {
