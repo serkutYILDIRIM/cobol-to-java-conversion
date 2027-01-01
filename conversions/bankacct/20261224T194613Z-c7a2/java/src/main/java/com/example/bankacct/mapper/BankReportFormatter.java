@@ -10,6 +10,21 @@ public class BankReportFormatter {
     public String format(Result result) {
         var report = new StringBuilder();
         try (var out = new Formatter(report, Locale.ROOT)) {
+            out.format("%s\nDAILY BANK ACCOUNT TRANSACTION REPORT\n%s\n", DOUBLE_LINE, DOUBLE_LINE);
+            out.format("%-4s%-12s%-8s%-8s%-14s%-26s\n%s\n",
+                    "NO", "TYPE", "FROM", "TO", "      AMOUNT", "RESULT", SEPARATOR);
+
+            int number = 0;
+            for (var row : result.transactions()) {
+                var transaction = row.transaction();
+                out.format("%2d  %-10s  %6s  %6s  %,12.2f  %-30s\n",
+                        ++number, transaction.type(), suppressedId(transaction.from()),
+                        suppressedId(transaction.to()), transaction.amount(), row.reason());
+            }
+            out.format("%s\n \nACCOUNTS RANKED BY CLOSING BALANCE\n%s\n", SEPARATOR, SEPARATOR);
+            out.format("%-6s%-8s%-22s%-10s%-8s%-5s%-13s\n%s\n",
+                    "RANK", "NUMBER", "HOLDER", "TYPE", "STATUS", "TXNS", "      BALANCE", SEPARATOR);
+
         }
         return report.toString();
     }
