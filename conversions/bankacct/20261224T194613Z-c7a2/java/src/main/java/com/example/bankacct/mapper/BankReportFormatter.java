@@ -32,6 +32,20 @@ public class BankReportFormatter {
                         ++rank, account.number(), account.holder(), account.type(), account.status(),
                         row.transactionCount(), row.balance());
             }
+
+            var totals = result.totals();
+            out.format("%s\n \nCONTROL TOTALS\n%s\n", SEPARATOR, SEPARATOR);
+            out.format("TRANSACTIONS POSTED   : %03d\n", totals.posted());
+            out.format("TRANSACTIONS REJECTED : %03d\n", totals.rejected());
+            total(out, "OPENING BALANCE TOTAL", totals.opening());
+            total(out, "DEPOSITS", totals.deposits());
+            total(out, "WITHDRAWALS", totals.withdrawals());
+            total(out, "TRANSFERS (INTERNAL)", totals.transfers());
+            total(out, "INTEREST PAID", totals.interest());
+            total(out, "FEES CHARGED", totals.fees());
+            total(out, "CLOSING BALANCE TOTAL", totals.closing());
+            out.format("%s\nRECONCILIATION: %s\n%s\n", SEPARATOR,
+                    totals.balanced() ? "BALANCED" : "OUT OF BALANCE", DOUBLE_LINE);
         }
         return report.toString();
     }
