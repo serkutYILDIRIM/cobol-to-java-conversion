@@ -25,6 +25,13 @@ public class BankReportFormatter {
             out.format("%-6s%-8s%-22s%-10s%-8s%-5s%-13s\n%s\n",
                     "RANK", "NUMBER", "HOLDER", "TYPE", "STATUS", "TXNS", "      BALANCE", SEPARATOR);
 
+            int rank = 0;
+            for (var row : result.accounts()) {
+                var account = row.account();
+                out.format("%2d    %06d  %-20s  %-8s  %-6s  %3d  %,13.2f\n",
+                        ++rank, account.number(), account.holder(), account.type(), account.status(),
+                        row.transactionCount(), row.balance());
+            }
         }
         return report.toString();
     }
